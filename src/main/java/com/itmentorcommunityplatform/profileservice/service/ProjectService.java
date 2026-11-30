@@ -12,8 +12,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Objects;
-
 @Service
 @Slf4j
 @RequiredArgsConstructor
@@ -34,18 +32,10 @@ public class ProjectService {
         String previousUrl = projectUpdated.getPreviousGithubRepositoryUrl();
         String newUrl = projectUpdated.getGithubRepositoryUrl();
 
-        Project project = projectRepository.findByGithubRepositoryUrl(previousUrl)
+        Project project = projectRepository.updateGithubRepositoryUrl(previousUrl, newUrl)
                 .orElseThrow(() -> new ProjectNotFoundException(
                         "Project not found by previous GitHub repository URL: ".concat(previousUrl)
                 ));
-
-        if (Objects.equals(newUrl, previousUrl)) {
-            log.debug("Project update requires no changes: projectId={}", project.getId());
-            return;
-        }
-
-        project.setGithubRepositoryUrl(newUrl);
-        projectRepository.save(project);
 
         log.info("Project repository URL updated: projectId={}, previousUrl={}, newUrl={}",
                 project.getId(), previousUrl, newUrl);

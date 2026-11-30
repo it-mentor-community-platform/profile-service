@@ -27,5 +27,18 @@ public interface ProjectRepository extends CrudRepository<Project, Long> {
             """)
     Set<String> findUsersProjectsLanguagesByUserId(@Param("userId") Long userId);
 
+    @Query("""
+            UPDATE project
+            SET github_repository_url = :newUrl
+            WHERE github_repository_url = :previousUrl
+            RETURNING id,
+                author_telegram_user_id,
+                github_repository_url,
+                programming_language,
+                roadmap_project,
+                added_timestamp
+            """)
+    Optional<Project> updateGithubRepositoryUrl(String previousUrl, String newUrl);
+
     Optional<Project> findByGithubRepositoryUrl(String githubRepositoryUrl);
 }
