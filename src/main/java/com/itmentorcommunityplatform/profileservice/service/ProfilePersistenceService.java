@@ -3,6 +3,7 @@ package com.itmentorcommunityplatform.profileservice.service;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
+import com.itmentorcommunityplatform.profileservice.exception.InvalidProfileUpdateException;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileDetailRepository;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
@@ -77,9 +78,13 @@ public class ProfilePersistenceService {
         Map<String, String> filteredDetails = new HashMap<>(details);
 
         for (ProfileDetail conflict : conflicts) {
-            log.info("Skipping profile detail '{}' for profile ID {}: value is already used by another profile",
-                    conflict.getDetailName(), profileId);
-            filteredDetails.remove(conflict.getDetailName());
+            if (conflict.getDetailName().equals("github_profile_url")) {
+                throw new InvalidProfileUpdateException("This link already assigned to another profile");
+            } else {
+                log.info("Skipping profile detail '{}' for profile ID {}: value is already used by another profile",
+                        conflict.getDetailName(), profileId);
+                filteredDetails.remove(conflict.getDetailName());
+            }
         }
 
         return filteredDetails;
