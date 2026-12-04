@@ -4,9 +4,11 @@ import com.itmentorcommunityplatform.profileservice.ProfileServiceApplication;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
+import com.itmentorcommunityplatform.profileservice.exception.InvalidProfileUpdateException;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileDetailRepository;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileRepository;
 import com.itmentorcommunityplatform.profileservice.service.ProfilePersistenceService;
+import org.junit.Assert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -144,16 +146,16 @@ class ProfilePersistenceServiceTest {
     }
 
     @Test
-    @DisplayName("Обновление профиля: занятый GitHub URL пропускается")
-    void shouldSkipGithubUrl_WhenItBelongsToAnotherProfile() {
+    @DisplayName("Обновление профиля: занятый GitHub URL не пропускается")
+    void shouldNotSkipGithubUrl_WhenItBelongsToAnotherProfile() {
         profilePersistenceService.createProfile(ANOTHER_TELEGRAM_USER_ID, GITHUB_URL_DETAIL);
         Profile profile = profilePersistenceService
                 .createProfile(TEST_TELEGRAM_USER_ID, FIRST_NAME_DETAIL);
 
-        Profile result = profilePersistenceService
-                .updateProfile(profile, Map.of(GITHUB_URL, TEST_GITHUB_URL, LAST_NAME, TEST_LAST_NAME));
-
-        assertDetails(result, Map.of(FIRST_NAME, TEST_FIRST_NAME, LAST_NAME, TEST_LAST_NAME));
+        Assert.assertThrows(
+                InvalidProfileUpdateException.class,
+                () -> profilePersistenceService.updateProfile(profile, Map.of(GITHUB_URL, TEST_GITHUB_URL, LAST_NAME, TEST_LAST_NAME))
+        );
     }
 
     @Test

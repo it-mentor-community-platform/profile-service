@@ -3,6 +3,7 @@ package com.itmentorcommunityplatform.profileservice.service;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
+import com.itmentorcommunityplatform.profileservice.exception.InvalidProfileUpdateException;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileDetailRepository;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
@@ -39,11 +40,12 @@ public class ProfilePersistenceService {
         List<ProfileDetail> conflicts = profileDetailRepository.findConflictingDetails(
                 updatedDetails.get(ProfileDetailType.TELEGRAM_URL.getDetailName()),
                 updatedDetails.get(ProfileDetailType.GITHUB_PROFILE_URL.getDetailName()));
+        Set<ProfileDetail> existingDetails = profileDetailRepository.findAllByProfileId(profile.getId());
+
+        checkGithubUrlConflict(existingDetails, updatedDetails, conflicts);
         Map<String, String> filteredDetails = filterAndLogConflictingDetails(profile.getId(), conflicts, updatedDetails);
 
-        Set<ProfileDetail> existingDetails = profileDetailRepository.findAllByProfileId(profile.getId());
         List<ProfileDetail> mergedDetails = mergeDetails(profile.getId(), existingDetails, filteredDetails);
-
         profileDetailRepository.saveAll(mergedDetails);
 
         return profileRepository.findById(profile.getId()).orElseThrow();
@@ -83,5 +85,27 @@ public class ProfilePersistenceService {
         }
 
         return filteredDetails;
+    }
+
+    private void checkGithubUrlConflict(Set<ProfileDetail> oldDetails, Map<String, String> newDetails, List<ProfileDetail> conflicts) {
+        boolean isGithubChanged = true;
+        String newGithubUrl = newDetails.get(ProfileDetailType.GITHUB_PROFILE_URL.getDetailName());
+
+        for (ProfileDetail detail : oldDetails) {
+            if (Objects.equals(detail.getDetailName(), ProfileDetailType.GITHUB_PROFILE_URL.getDetailName())) {
+                if (Objects.equals(detail.getDetailValue(), newGithubUrl)) {
+                    isGithubChanged = false;
+                }
+                break;
+            }
+        }
+
+        if (isGithubChanged) {
+            for (ProfileDetail conflict : conflicts) {
+                if (Objects.equals(conflict.getDetailValue(), newGithubUrl)) {
+                    throw new InvalidProfileUpdateException("This link already assigned to another profile");
+                }
+            }
+        }
     }
 }
