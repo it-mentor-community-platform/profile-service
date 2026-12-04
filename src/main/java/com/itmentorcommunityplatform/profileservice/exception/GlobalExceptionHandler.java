@@ -28,7 +28,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidProfileUpdateException.class)
     public ResponseEntity<ErrorResponseDto> handleInvalidProfileUpdateException(InvalidProfileUpdateException ex) {
         return ResponseEntity
-                .status(HttpStatus.FORBIDDEN)
+                .status(HttpStatus.CONFLICT)
                 .body(new ErrorResponseDto(ex.getMessage()));
     }
 
@@ -116,7 +116,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponseDto> handleJsonNotValidField(HttpMessageNotReadableException ex) {
         Throwable cause = ex.getCause();
-        if (cause != null) {
+        if (ex.getRootCause() instanceof InvalidProfileUpdateException) {
+            return ResponseEntity
+                    .status(HttpStatus.FORBIDDEN)
+                    .body(new ErrorResponseDto(ex.getRootCause().getMessage()));
+        } else if (cause != null) {
             log.warn("Invalid request body. CauseType={}, CauseMessage={}",
                     cause.getClass().getSimpleName(), cause.getMessage(), ex);
         } else {
