@@ -90,6 +90,11 @@ import java.lang.annotation.Target;
                 content = @Content(schema = @Schema(example = "{\"message\":\"Profile not found\"}"))
         ),
         @ApiResponse(
+                responseCode = "409",
+                description = "Github profile link already assigned to another profile",
+                content = @Content(schema = @Schema(example = "{\"message\":\"This link already assigned to another profile\"}"))
+        ),
+        @ApiResponse(
                 responseCode = "500",
                 description = "Unknown internal server error",
                 content = @Content(schema = @Schema(example = "{\"message\":\"An unexpected error occurred\"}"))
