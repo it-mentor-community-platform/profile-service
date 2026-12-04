@@ -34,7 +34,7 @@ public class CurrentProfileService {
     public ProfileWithAchievementsResponseDto updateCurrentProfile(Long telegramUserId, ProfileUpdateRequestDto dto, String telegramUsername) {
         return profileMetrics.getGetProfileTimer().record(() -> {
             try {
-                Map<String, String> newDetailsMap = dto.getDetails();
+                Map<String, String> newDetailsMap = profileMapper.mapToProfileDetails(dto);
                 profileHelperService.validateDetails(newDetailsMap);
 
                 if (telegramUsername != null && !telegramUsername.isBlank()) {
