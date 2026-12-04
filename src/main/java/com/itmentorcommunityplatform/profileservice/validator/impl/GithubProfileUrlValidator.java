@@ -12,7 +12,7 @@ import static com.itmentorcommunityplatform.profileservice.domain.type.ProfileDe
 @Component
 public class GithubProfileUrlValidator implements ProfileDetailValidator {
 
-    private static final Pattern GITHUB_PATTERN = Pattern.compile("^https://github\\.com/[^\\s]+$");
+    private static final Pattern GITHUB_PATTERN = Pattern.compile("^https://github\\.com/[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$");
 
     @Override
     public ProfileDetailType getSupportedProfileDetailType() {
@@ -22,7 +22,7 @@ public class GithubProfileUrlValidator implements ProfileDetailValidator {
     @Override
     public void validate(String value) {
         if (value == null || !GITHUB_PATTERN.matcher(value).matches()) {
-            throw new ValidationException("Github profile url incorrect");
+            throw new ValidationException("Github profile url is incorrect");
         }
     }
 }
