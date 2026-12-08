@@ -15,7 +15,7 @@ public class FirstNameProfileValidator implements ProfileDetailValidator {
 
     @Override
     public void validate(String value) {
-        if (value.isBlank()) {
+        if (value.isBlank() || value.length() > 64) {
             throw new ValidationException("Profile first name is incorrect");
         }
     }
