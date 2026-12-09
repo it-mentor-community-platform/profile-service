@@ -3,6 +3,8 @@ package com.itmentorcommunityplatform.profileservice.service;
 
 import com.itmentorcommunityplatform.profileservice.domain.Project;
 import com.itmentorcommunityplatform.profileservice.dto.event.ProjectCreatedEvent;
+import com.itmentorcommunityplatform.profileservice.dto.event.ProjectUpdatedEvent;
+import com.itmentorcommunityplatform.profileservice.exception.ProjectNotFoundException;
 import com.itmentorcommunityplatform.profileservice.mapper.ProjectMapper;
 import com.itmentorcommunityplatform.profileservice.repository.ProjectRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,5 +25,19 @@ public class ProjectService {
         Project project = projectMapper.projectCreatedEvent(projectCreated);
         projectRepository.save(project);
         log.info("The new project has been successfully created");
+    }
+
+    @Transactional
+    public void updateProject(ProjectUpdatedEvent projectUpdated) {
+        String previousUrl = projectUpdated.getPreviousGithubRepositoryUrl();
+        String newUrl = projectUpdated.getGithubRepositoryUrl();
+
+        Project project = projectRepository.updateGithubRepositoryUrl(previousUrl, newUrl)
+                .orElseThrow(() -> new ProjectNotFoundException(
+                        "Project not found by previous GitHub repository URL: ".concat(previousUrl)
+                ));
+
+        log.info("Project repository URL updated: projectId={}, previousUrl={}, newUrl={}",
+                project.getId(), previousUrl, newUrl);
     }
 }
