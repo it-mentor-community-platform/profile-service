@@ -4,17 +4,19 @@ import com.itmentorcommunityplatform.profileservice.ProfileServiceApplication;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
+import com.itmentorcommunityplatform.profileservice.dto.request.ProfileUpdateRequestDto;
 import com.itmentorcommunityplatform.profileservice.exception.InvalidProfileUpdateException;
+import com.itmentorcommunityplatform.profileservice.exception.ValidationException;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileDetailRepository;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileRepository;
+import com.itmentorcommunityplatform.profileservice.service.CurrentProfileService;
 import com.itmentorcommunityplatform.profileservice.service.ProfilePersistenceService;
 import org.junit.Assert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.data.jdbc.DataJdbcTest;
-import org.springframework.context.annotation.Import;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.relational.core.conversion.DbActionExecutionException;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
@@ -32,8 +34,7 @@ import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DataJdbcTest
-@Import(ProfilePersistenceService.class)
+@SpringBootTest
 @ContextConfiguration(classes = ProfileServiceApplication.class)
 @Testcontainers
 @ActiveProfiles("ide")
@@ -44,6 +45,7 @@ class ProfilePersistenceServiceTest {
     private static final String TEST_GITHUB_URL = "https://github.com/ivan";
     private static final String TEST_FIRST_NAME = "Ivan";
     private static final String TEST_LAST_NAME = "Ivanov";
+    private static final String BAD_TEST_NAME = "qwertyuiopasdfghjklzxcvbnmqwertyuiopasdfghjklzxcvbnmqwertyuiopasd";
     private static final String TEST_TELEGRAM_URL = "https://t.me/ivan";
     private static final String TEST_UPDATED_FIRST_NAME = "Petr";
 
@@ -79,6 +81,9 @@ class ProfilePersistenceServiceTest {
 
     @Autowired
     private ProfileDetailRepository profileDetailRepository;
+
+    @Autowired
+    private CurrentProfileService currentProfileService;
 
     @BeforeEach
     void setUp() {
@@ -146,15 +151,42 @@ class ProfilePersistenceServiceTest {
     }
 
     @Test
+    @DisplayName("Обновление профиля: First name более 64 символов не пропускается")
+    void shouldNotSkipFirstName_WhenItMoreThanSixtyFourCharacters() {
+        ProfileUpdateRequestDto dto = new ProfileUpdateRequestDto();
+        dto.addDetail(FIRST_NAME, BAD_TEST_NAME);
+
+        Assert.assertThrows(
+                ValidationException.class,
+                () -> currentProfileService.updateCurrentProfile(TEST_TELEGRAM_USER_ID, dto, null)
+        );
+    }
+
+    @Test
+    @DisplayName("Обновление профиля: Last name более 64 символов не пропускается")
+    void shouldNotSkipLastName_WhenItMoreThanSixtyFourCharacters() {
+        ProfileUpdateRequestDto dto = new ProfileUpdateRequestDto();
+        dto.addDetail(LAST_NAME, BAD_TEST_NAME);
+
+        Assert.assertThrows(
+                ValidationException.class,
+                () -> currentProfileService.updateCurrentProfile(TEST_TELEGRAM_USER_ID, dto, null)
+        );
+    }
+
+    @Test
     @DisplayName("Обновление профиля: занятый GitHub URL не пропускается")
     void shouldNotSkipGithubUrl_WhenItBelongsToAnotherProfile() {
         profilePersistenceService.createProfile(ANOTHER_TELEGRAM_USER_ID, GITHUB_URL_DETAIL);
         Profile profile = profilePersistenceService
                 .createProfile(TEST_TELEGRAM_USER_ID, FIRST_NAME_DETAIL);
 
+        ProfileUpdateRequestDto dto = new ProfileUpdateRequestDto();
+        dto.addDetail(GITHUB_URL, TEST_GITHUB_URL);
+
         Assert.assertThrows(
                 InvalidProfileUpdateException.class,
-                () -> profilePersistenceService.updateProfile(profile, Map.of(GITHUB_URL, TEST_GITHUB_URL, LAST_NAME, TEST_LAST_NAME))
+                () -> currentProfileService.updateCurrentProfile(TEST_TELEGRAM_USER_ID, dto, null)
         );
     }
 
