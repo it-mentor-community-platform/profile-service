@@ -40,15 +40,14 @@ public class ProfilePersistenceService {
         List<ProfileDetail> conflicts = profileDetailRepository.findConflictingDetails(
                 updatedDetails.get(ProfileDetailType.TELEGRAM_URL.getDetailName()),
                 updatedDetails.get(ProfileDetailType.GITHUB_PROFILE_URL.getDetailName()));
-        Set<ProfileDetail> existingDetails = profileDetailRepository.findAllByProfileId(profile.getId());
 
-        checkGithubUrlConflict(existingDetails, updatedDetails, conflicts);
+        Set<ProfileDetail> existingDetails = profile.getDetails();
         Map<String, String> filteredDetails = filterAndLogConflictingDetails(profile.getId(), conflicts, updatedDetails);
-
         List<ProfileDetail> mergedDetails = mergeDetails(profile.getId(), existingDetails, filteredDetails);
-        profileDetailRepository.saveAll(mergedDetails);
 
-        return profileRepository.findById(profile.getId()).orElseThrow();
+        profileDetailRepository.saveAll(mergedDetails);
+        profile.setDetails(new HashSet<>(mergedDetails));
+        return profile;
     }
 
     private List<ProfileDetail> mergeDetails(Long profileId, Set<ProfileDetail> existingDetails,
@@ -85,27 +84,5 @@ public class ProfilePersistenceService {
         }
 
         return filteredDetails;
-    }
-
-    private void checkGithubUrlConflict(Set<ProfileDetail> oldDetails, Map<String, String> newDetails, List<ProfileDetail> conflicts) {
-        boolean isGithubChanged = true;
-        String newGithubUrl = newDetails.get(ProfileDetailType.GITHUB_PROFILE_URL.getDetailName());
-
-        for (ProfileDetail detail : oldDetails) {
-            if (Objects.equals(detail.getDetailName(), ProfileDetailType.GITHUB_PROFILE_URL.getDetailName())) {
-                if (Objects.equals(detail.getDetailValue(), newGithubUrl)) {
-                    isGithubChanged = false;
-                }
-                break;
-            }
-        }
-
-        if (isGithubChanged) {
-            for (ProfileDetail conflict : conflicts) {
-                if (Objects.equals(conflict.getDetailValue(), newGithubUrl)) {
-                    throw new InvalidProfileUpdateException("This link already assigned to another profile");
-                }
-            }
-        }
     }
 }
