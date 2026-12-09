@@ -1,6 +1,7 @@
 package service;
 
 import com.itmentorcommunityplatform.profileservice.ProfileServiceApplication;
+import com.itmentorcommunityplatform.profileservice.consumer.*;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
@@ -22,6 +23,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.testcontainers.containers.PostgreSQLContainer;
@@ -34,7 +36,8 @@ import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest
+@SpringBootTest(properties = "spring.kafka.listener.auto-startup=false")
+@MockitoBean(name = "org.springframework.kafka.config.internalKafkaListenerAnnotationProcessor", types = Object.class)
 @ContextConfiguration(classes = ProfileServiceApplication.class)
 @Testcontainers
 @ActiveProfiles("ide")
