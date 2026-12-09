@@ -50,7 +50,10 @@ public class CurrentProfileService {
 
                 profileMetrics.getGetProfileSuccessCounter().increment();
 
-                return profileMapper.mapToProfileWithAchievementsDto(profile.getDetails(), achievements);
+                return profileMapper.mapToProfileWithAchievementsDto(
+                        profile,
+                        achievements
+                );
 
             } catch (Exception e) {
                 profileMetrics.getGetProfileErrorCounter().increment();
@@ -69,7 +72,10 @@ public class CurrentProfileService {
 
                 profileMetrics.getGetProfileSuccessCounter().increment();
 
-                return profileMapper.mapToProfileWithAchievementsDto(profile.getDetails(), achievements);
+                return profileMapper.mapToProfileWithAchievementsDto(
+                        profile,
+                        achievements
+                );
 
             } catch (Exception e) {
                 profileMetrics.getGetProfileErrorCounter().increment();
@@ -88,7 +94,10 @@ public class CurrentProfileService {
 
         List<Achievement> achievements = achievementRepository.findAllByProfileIdAndPubliclyVisibleTrue(profileId);
 
-        return profileMapper.mapToProfileWithAchievementsDto(profile.getDetails(), achievements);
+        return profileMapper.mapToProfileWithAchievementsDto(
+                profile,
+                achievements
+        );
     }
 
     private Profile getProfileOrThrow(Long telegramUserId) {
