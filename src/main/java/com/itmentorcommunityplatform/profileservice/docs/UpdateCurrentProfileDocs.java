@@ -2,6 +2,7 @@ package com.itmentorcommunityplatform.profileservice.docs;
 
 
 import com.itmentorcommunityplatform.profileservice.dto.request.ProfileUpdateRequestDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
@@ -56,43 +57,77 @@ import java.lang.annotation.Target;
                 description = "Profile updated successfully. Returns full profile state.",
                 content = @Content(
                         mediaType = "application/json",
-                        schema = @Schema(example = """
-                                {
-                                  "details": {
-                                    "github_profile_url": "https://github.com/zhukov",
-                                    "telegram_url": "https://t.me/zhukov",
-                                    "last_name": "Zhukov",
-                                    "first_name": "Sergey"
-                                  },
-                                  "achievements": [
-                                    {
-                                      "type": "SPRINTER",
-                                      "earned_timestamp": 711213212
-                                    }
-                                  ]
-                                }
-                                """)
+                        schema = @Schema(
+                                implementation = ProfileWithAchievementsResponseDto.class,
+                                example = """
+                                        {
+                                          "profile_id": 1,
+                                          "telegram_user_id": 1,
+                                          "details": {
+                                            "github_profile_url": "https://github.com/zhukov",
+                                            "telegram_url": "https://t.me/zhukov",
+                                            "last_name": "Zhukov",
+                                            "first_name": "Sergey"
+                                          },
+                                          "achievements": [
+                                            {
+                                              "type": "SPRINTER",
+                                              "earned_timestamp": 711213212
+                                            }
+                                          ]
+                                        }
+                                        """)
                 )
         ),
         @ApiResponse(
                 responseCode = "400",
-                description = "Validation error (invalid fields, incorrect GitHub URL format, or empty body)",
-                content = @Content(schema = @Schema(example = "{\"message\":\"Invalid request or validation failed\"}"))
+                description = "Validation error. Example: empty JSON object.",
+                content = @Content(
+                        mediaType = "application/json",
+                        schema = @Schema(
+                                example = "{\"message\":\"Profile details should not be empty\"}"
+                        )
+                )
+        ),
+        @ApiResponse(
+                responseCode = "401",
+                description = "Required X-Telegram-User-Id header is missing",
+                content = @Content(
+                        mediaType = "application/json",
+                        schema = @Schema(
+                                example = "{\"message\":\"Unauthorized\"}"
+                        )
+                )
         ),
         @ApiResponse(
                 responseCode = "403",
                 description = "Attempt to modify protected field 'telegram_url'",
-                content = @Content(schema = @Schema(example = "{\"message\":\"Modifying 'telegram_url' is not allowed\"}"))
+                content = @Content(
+                        mediaType = "application/json",
+                        schema = @Schema(
+                                example = "{\"message\":\"invalid telegram_url field in the body\"}"
+                        )
+                )
         ),
         @ApiResponse(
                 responseCode = "404",
                 description = "Profile for the current user does not exist",
-                content = @Content(schema = @Schema(example = "{\"message\":\"Profile not found\"}"))
+                content = @Content(
+                        mediaType = "application/json",
+                        schema = @Schema(
+                                example = "{\"message\":\"Profile not found\"}"
+                        )
+                )
         ),
         @ApiResponse(
                 responseCode = "500",
-                description = "Unknown internal server error",
-                content = @Content(schema = @Schema(example = "{\"message\":\"An unexpected error occurred\"}"))
+                description = "Internal server error",
+                content = @Content(
+                        mediaType = "application/json",
+                        schema = @Schema(
+                                example = "{\"message\":\"Internal server error\"}"
+                        )
+                )
         )
 })
 public @interface UpdateCurrentProfileDocs {
