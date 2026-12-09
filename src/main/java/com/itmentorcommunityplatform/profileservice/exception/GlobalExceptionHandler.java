@@ -28,7 +28,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidProfileUpdateException.class)
     public ResponseEntity<ErrorResponseDto> handleInvalidProfileUpdateException(InvalidProfileUpdateException ex) {
         return ResponseEntity
-                .status(HttpStatus.FORBIDDEN)
+                .status(HttpStatus.CONFLICT)
                 .body(new ErrorResponseDto(ex.getMessage()));
     }
 

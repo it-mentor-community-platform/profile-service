@@ -5,8 +5,9 @@ import com.itmentorcommunityplatform.profileservice.docs.GetUserProfileByIdDocs;
 import com.itmentorcommunityplatform.profileservice.docs.UpdateCurrentProfileDocs;
 import com.itmentorcommunityplatform.profileservice.dto.request.ProfileUpdateRequestDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponseDto;
-import com.itmentorcommunityplatform.profileservice.exception.InvalidProfileUpdateException;
+import com.itmentorcommunityplatform.profileservice.exception.AccessDeniedException;
 import com.itmentorcommunityplatform.profileservice.service.CurrentProfileService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -34,11 +35,10 @@ public class ProfileController {
     public ResponseEntity<ProfileWithAchievementsResponseDto> updateCurrentProfile(
             @RequestHeader("X-Telegram-User-Id") Long telegramUserId,
             @RequestHeader("X-Telegram-Username") Optional<String> telegramUsername,
-            @RequestBody ProfileUpdateRequestDto dto) {
-
+            @Valid @RequestBody ProfileUpdateRequestDto dto) {
 
         if (dto.getDetails() != null && dto.getDetails().containsKey("telegram_url")) {
-            throw new InvalidProfileUpdateException("invalid telegram_url field in the body");
+            throw new AccessDeniedException("invalid telegram_url field in the body");
         }
 
         ProfileWithAchievementsResponseDto response = currentProfileService.updateCurrentProfile(telegramUserId, dto, telegramUsername.orElse(null));

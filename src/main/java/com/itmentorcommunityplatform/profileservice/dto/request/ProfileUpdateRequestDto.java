@@ -2,6 +2,7 @@ package com.itmentorcommunityplatform.profileservice.dto.request;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.util.HashMap;
@@ -18,8 +19,8 @@ import java.util.Map;
                 }
                 """
 )
-@Getter
 public class ProfileUpdateRequestDto {
+    @Getter
     private final Map<String, String> details = new HashMap<>();
 
     @JsonAnySetter

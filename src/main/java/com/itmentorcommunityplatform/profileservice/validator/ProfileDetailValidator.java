@@ -1,31 +1,35 @@
 package com.itmentorcommunityplatform.profileservice.validator;
 
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
+import com.itmentorcommunityplatform.profileservice.exception.ValidationException;
 
 /**
- * <p> Интерфейс для реализации специфичных валидаторов
- * для отдельных типов параметров профиля.</p>
+ * Interface for implementing specific validators for various profile parameter types.
  * <p>
- * Каждый валидатор отвечает за строгую проверку одного конкретного
- * ProfileDetailType.
+ * Implementations of this interface must be responsible for validating strictly
+ * one specific profile parameter type, represented by {@link ProfileDetailType}.
  * <p>
- * Как создать новый валидатор: <br>
- * 1. Добавить новый элемент в ProfileDetailType. <br>
- * 2. Создать класс, реализующий ProfileDetailValidator. <br>
- * 3. Вернуть тип через getSupportedProfileDetailType()
- * (обычно: ProfileDetailType.XYZ). <br>
- * 4. Реализовать проверку в validate(). <br>
- * 5. Отметить класс @Component, чтобы Spring автоматически зарегистрировал его.
- * </p>
+ * To implement this interface:
+ * <ol>
+ *     <li>Add a new constant to the {@link ProfileDetailType} enum.</li>
+ *     <li>Create a Spring {@code @Component} class implementing {@code ProfileDetailValidator}.</li>
+ *     <li>Return the target parameter type in {@link #getSupportedProfileDetailType()}.</li>
+ *     <li>Implement the validation logic in {@link #validate(String)}.</li>
+ * </ol>
+ *
+ * @see ProfileDetailType
  */
 public interface ProfileDetailValidator {
     /**
-     * Возвращает ProfileDetailType, для которого этот валидатор предназначен.
+     * @return the {@link ProfileDetailType} that this validator handles
      */
     ProfileDetailType getSupportedProfileDetailType();
 
     /**
-     * Выполнить валидацию специфичную для конкретного ProfileDetailType.
+     * Validates the given parameter value according to the rules for the supported parameter type.
+     *
+     * @param value the parameter value to validate
+     * @throws ValidationException if the parameter fails validation
      */
     void validate(String value);
 }
