@@ -15,6 +15,9 @@ public class UserCreatedEvent {
     @JsonProperty("telegram_user_id")
     private Long telegramUserId;
 
+    @JsonProperty("telegram_username")
+    private String telegramUsername;
+
     @JsonProperty("first_name")
     private String firstName;
 
