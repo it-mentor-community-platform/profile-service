@@ -42,6 +42,9 @@ public class ProfileService {
         if (event.getLastName() != null && !event.getLastName().isBlank()) {
             details.put(ProfileDetailType.LAST_NAME.getDetailName(), event.getLastName());
         }
+        if (event.getTelegramUsername() != null && !event.getTelegramUsername().isBlank()) {
+            details.put(ProfileDetailType.TELEGRAM_URL.getDetailName(), event.getTelegramUsername());
+        }
 
         Optional<Profile> maybeProfile = profileRepository.findByTelegramUserId(telegramUserId);
 
