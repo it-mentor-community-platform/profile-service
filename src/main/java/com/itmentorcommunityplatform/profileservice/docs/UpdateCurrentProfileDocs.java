@@ -120,6 +120,11 @@ import java.lang.annotation.Target;
                 )
         ),
         @ApiResponse(
+                responseCode = "409",
+                description = "Github profile link already assigned to another profile",
+                content = @Content(schema = @Schema(example = "{\"message\":\"This link already assigned to another profile\"}"))
+        ),
+        @ApiResponse(
                 responseCode = "500",
                 description = "Internal server error",
                 content = @Content(

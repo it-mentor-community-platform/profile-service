@@ -1,58 +1,120 @@
-///200 Успешное обновление профилей пользователя
-###
+### 200: Успешное обновление профиля
 PATCH http://localhost:8083/api/profile/profile
 Content-Type: application/json
-X-Telegram-User-Id: 1201
+X-Telegram-User-Id: 1085893068
 
 {
-  "github_profile_url": "https://github.com/JollykaiTEST1",
-  "first_name": "Dmitry",
-  "last_name": "OxErr"
+  "github_profile_url": "https://github.com/sweit2326",
+  "first_name": "Sweit",
+  "last_name": "2326"
 }
-###
 
-///400 - No parameters found to update
-###
+### 200: Успешное обновление профиля (только profile_url)
 PATCH http://localhost:8083/api/profile/profile
 Content-Type: application/json
-X-Telegram-User-Id: 1201
+X-Telegram-User-Id: 1085893068
 
 {
-
+  "github_profile_url": "https://github.com/sweit2326"
 }
-###
 
-///400 -  profile url incorrect
-###
+### 200: Успешное обновление профиля (только first_name)
 PATCH http://localhost:8083/api/profile/profile
 Content-Type: application/json
-X-Telegram-User-Id: 1201
+X-Telegram-User-Id: 1085893068
 
 {
-  "github_profile_url": "htt://github.com/zhukovaasfssd"
+  "first_name": "Sweit"
 }
-###
 
-///403 - попытка изменить "telegram_url"
-###
+### 200: Успешное обновление профиля (только last_name)
 PATCH http://localhost:8083/api/profile/profile
 Content-Type: application/json
-X-Telegram-User-Id: 1201
+X-Telegram-User-Id: 1085893068
 
 {
-  "telegram_url": "https://t.me/zhukovaasfssd"
+  "last_name": "2326"
 }
-###
 
-///404 - профиль текущего пользователя не существует (требуется аутентифицированный пользователь без профиля)
-###
+### 400: Невалидный url профиля
 PATCH http://localhost:8083/api/profile/profile
 Content-Type: application/json
-X-Telegram-User-Id: 1
+X-Telegram-User-Id: 1085893068
 
 {
-  "github_profile_url": "https://github.com/JollykaiTEST1"
+  "github_profile_url": "htt://github.com/sweit2326"
 }
-###
+
+### 400: Невалидный github username
+PATCH http://localhost:8083/api/profile/profile
+Content-Type: application/json
+X-Telegram-User-Id: 1085893068
+
+{
+  "github_profile_url": "https://github.com/sweit--2326"
+}
+
+### 400: Ссылка на репозиторий, вместо профиля
+PATCH http://localhost:8083/api/profile/profile
+Content-Type: application/json
+X-Telegram-User-Id: 1085893068
+
+{
+  "github_profile_url": "https://github.com/sweit2326/TaskTracker"
+}
+
+### 400: Поле first_name пустая строка
+PATCH http://localhost:8083/api/profile/profile
+Content-Type: application/json
+X-Telegram-User-Id: 1085893068
+
+{
+  "first_name": " "
+}
+
+### 400: Поле first_name более 64 символов
+PATCH http://localhost:8083/api/profile/profile
+Content-Type: application/json
+X-Telegram-User-Id: 1085893068
+
+{
+  "first_name": "qwertyuiopasdfghjklzxcvbnmqwertyuiopasdfghjklzxcvbnmqwertyuiopasd"
+}
+
+### 400: Поле last_name более 64 символов
+PATCH http://localhost:8083/api/profile/profile
+Content-Type: application/json
+X-Telegram-User-Id: 1085893068
+
+{
+  "last_name": "qwertyuiopasdfghjklzxcvbnmqwertyuiopasdfghjklzxcvbnmqwertyuiopasd"
+}
+
+### 403: Попытка изменить "telegram_url"
+PATCH http://localhost:8083/api/profile/profile
+Content-Type: application/json
+X-Telegram-User-Id: 1085893068
+
+{
+  "telegram_url": "https://t.me/sweit2326"
+}
+
+### 404: Профиль пользователя не существует
+PATCH http://localhost:8083/api/profile/profile
+Content-Type: application/json
+X-Telegram-User-Id: 1212121212
+
+{
+  "first_name": "twenty"
+}
+
+### 409: Ссылка уже привязана к другому профилю
+PATCH http://localhost:8083/api/profile/profile
+Content-Type: application/json
+X-Telegram-User-Id: 1085893068
+
+{
+  "github_profile_url": "https://github.com/duplicate"
+}
 
 

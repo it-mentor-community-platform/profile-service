@@ -3,6 +3,7 @@ package com.itmentorcommunityplatform.profileservice.service;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
+import com.itmentorcommunityplatform.profileservice.exception.InvalidProfileUpdateException;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileDetailRepository;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
@@ -39,14 +40,14 @@ public class ProfilePersistenceService {
         List<ProfileDetail> conflicts = profileDetailRepository.findConflictingDetails(
                 updatedDetails.get(ProfileDetailType.TELEGRAM_URL.getDetailName()),
                 updatedDetails.get(ProfileDetailType.GITHUB_PROFILE_URL.getDetailName()));
-        Map<String, String> filteredDetails = filterAndLogConflictingDetails(profile.getId(), conflicts, updatedDetails);
 
-        Set<ProfileDetail> existingDetails = profileDetailRepository.findAllByProfileId(profile.getId());
+        Set<ProfileDetail> existingDetails = profile.getDetails();
+        Map<String, String> filteredDetails = filterAndLogConflictingDetails(profile.getId(), conflicts, updatedDetails);
         List<ProfileDetail> mergedDetails = mergeDetails(profile.getId(), existingDetails, filteredDetails);
 
         profileDetailRepository.saveAll(mergedDetails);
-
-        return profileRepository.findById(profile.getId()).orElseThrow();
+        profile.setDetails(new HashSet<>(mergedDetails));
+        return profile;
     }
 
     private List<ProfileDetail> mergeDetails(Long profileId, Set<ProfileDetail> existingDetails,

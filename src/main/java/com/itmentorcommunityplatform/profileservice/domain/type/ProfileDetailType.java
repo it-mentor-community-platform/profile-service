@@ -6,18 +6,13 @@ import java.util.Arrays;
 import java.util.Optional;
 
 /**
- * <p> Перечисление всех разрешённых параметров профиля (details),
- * которые могут быть сохранены в системе. </p>
- * detailName совпадает с ключом во входящем JSON.
- * <p> Для добавления нового параметра профиля <br>
- * - добавьте новый элемент enum с уникальным detailName <br>
- * - при необходимости создайте валидатор имплементирующий
- * интерфейс ProfileDetailValidator и являющийся @Component
- * </p>
- * Пример:
- * GITHUB_PROFILE_URL("github_profile_url")
- * <p> Статический метод fromName() позволяет получить тип по его
- * detailName.</p>
+ * Enumeration of all allowed profile parameters (details)
+ * that can be persisted in the system.
+ * <p>
+ * Used to determine the parameter type and look up a constant by its
+ * {@code detailName} via the static {@link #fromName(String)} method.
+ * <p>
+ * The {@code detailName} must match the corresponding key in the incoming JSON.
  */
 @Getter
 public enum ProfileDetailType {
@@ -37,7 +32,12 @@ public enum ProfileDetailType {
     }
 
     /**
-     * Возвращает Optional с соответствующим ProfileDetailType по его строковому detailName.
+     * Returns an {@link Optional} containing the matching {@link ProfileDetailType}
+     * for the given string {@code detailName}.
+     *
+     * @param searchingName the name of the parameter to look up
+     * @return an {@link Optional} with the matching {@link ProfileDetailType},
+     *         or {@link Optional#empty()} if no match is found
      */
     public static Optional<ProfileDetailType> fromName(String searchingName) {
         return Arrays.stream(values())
