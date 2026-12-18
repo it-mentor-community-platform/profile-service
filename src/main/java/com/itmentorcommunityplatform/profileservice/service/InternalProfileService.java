@@ -56,7 +56,7 @@ public class InternalProfileService {
         return new ProfileInsertInternalResponse(
                 profile.getId(),
                 profile.getTelegramUserId(),
-                profileMapper.mapToProfileDetailsDto(profile.getDetails())
+                profileMapper.mapToProfileDetails(profile.getDetails())
         );
     }
 
@@ -90,7 +90,7 @@ public class InternalProfileService {
         return new ProfileUpdateData(new ProfileInsertInternalResponse(
                 profile.getId(),
                 profile.getTelegramUserId(),
-                profileMapper.mapToProfileDetailsDto(profile.getDetails())),
+                profileMapper.mapToProfileDetails(profile.getDetails())),
                 isExist
         );
     }
@@ -108,7 +108,7 @@ public class InternalProfileService {
                 });
 
 
-        return profileMapper.mapToProfileWithTelegramIdDto(profile.getTelegramUserId(), profile.getDetails());
+        return profileMapper.mapToProfileWithTelegramId(profile.getTelegramUserId(), profile.getDetails());
     }
 
     public ProfileWithTelegramIdResponse getProfileByTgUrl(String tgUrl) {
@@ -123,7 +123,7 @@ public class InternalProfileService {
                     return new ProfileNotFoundException("Profile not found");
                 });
 
-        return profileMapper.mapToProfileWithTelegramIdDto(profile.getTelegramUserId(), profile.getDetails());
+        return profileMapper.mapToProfileWithTelegramId(profile.getTelegramUserId(), profile.getDetails());
     }
 
     private Map<String, String> validateAndTransformDetailsToMapFromDto(ProfileInsertInternalRequest.Details detailsFromDto) {

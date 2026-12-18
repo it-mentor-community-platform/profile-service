@@ -71,7 +71,7 @@ public class CurrentProfileService {
 
                 profileMetrics.getGetProfileSuccessCounter().increment();
 
-                return profileMapper.mapToProfileWithAchievementsDto(
+                return profileMapper.mapToProfileWithAchievements(
                         profile,
                         achievements
                 );
@@ -93,7 +93,7 @@ public class CurrentProfileService {
 
                 profileMetrics.getGetProfileSuccessCounter().increment();
 
-                return profileMapper.mapToProfileWithAchievementsDto(
+                return profileMapper.mapToProfileWithAchievements(
                         profile,
                         achievements
                 );
@@ -115,7 +115,7 @@ public class CurrentProfileService {
 
         List<Achievement> achievements = achievementRepository.findAllByProfileIdAndPubliclyVisibleTrue(profileId);
 
-        return profileMapper.mapToProfileWithAchievementsDto(
+        return profileMapper.mapToProfileWithAchievements(
                 profile,
                 achievements
         );

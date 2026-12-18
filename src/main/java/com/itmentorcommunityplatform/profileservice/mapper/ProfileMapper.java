@@ -18,16 +18,16 @@ import java.util.Set;
 public interface ProfileMapper {
 
     @Mapping(target = "profileId", source = "profile.id")
-    ProfileWithAchievementsResponse mapToProfileWithAchievementsDto(
+    ProfileWithAchievementsResponse mapToProfileWithAchievements(
             Profile profile,
             List<Achievement> achievements
     );
 
-    ProfileWithTelegramIdResponse mapToProfileWithTelegramIdDto(Long telegramUserId, Set<ProfileDetail> details);
+    ProfileWithTelegramIdResponse mapToProfileWithTelegramId(Long telegramUserId, Set<ProfileDetail> details);
 
-    List<ProfileAchievementsResponse> mapToProfileAchievementsDtoList(List<Achievement> achievements);
+    List<ProfileAchievementsResponse> mapToProfileAchievementsList(List<Achievement> achievements);
 
-    default ProfileDetailsResponse mapToProfileDetailsDto(Set<ProfileDetail> details) {
+    default ProfileDetailsResponse mapToProfileDetails(Set<ProfileDetail> details) {
 
         HashMap<String, Object> map = new HashMap<>();
 
