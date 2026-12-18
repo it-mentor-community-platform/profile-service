@@ -4,7 +4,7 @@ import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateData;
 import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequest;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponse;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponse;
 import com.itmentorcommunityplatform.profileservice.exception.ProfileAlreadyExistException;
 import com.itmentorcommunityplatform.profileservice.exception.ProfileNotFoundException;
 import com.itmentorcommunityplatform.profileservice.mapper.ProfileMapper;
@@ -95,7 +95,7 @@ public class InternalProfileService {
         );
     }
 
-    public ProfileWithTelegramIdResponseDto getProfileByGitHubUrl(String gitHubUrl) {
+    public ProfileWithTelegramIdResponse getProfileByGitHubUrl(String gitHubUrl) {
 
         githubProfileUrlValidator.validate(gitHubUrl);
 
@@ -111,7 +111,7 @@ public class InternalProfileService {
         return profileMapper.mapToProfileWithTelegramIdDto(profile.getTelegramUserId(), profile.getDetails());
     }
 
-    public ProfileWithTelegramIdResponseDto getProfileByTgUrl(String tgUrl) {
+    public ProfileWithTelegramIdResponse getProfileByTgUrl(String tgUrl) {
 
         telegramProfileUrlValidator.validate(tgUrl);
 

@@ -6,7 +6,7 @@ import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileAchievementsResponse;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponse;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponse;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -23,7 +23,7 @@ public interface ProfileMapper {
             List<Achievement> achievements
     );
 
-    ProfileWithTelegramIdResponseDto mapToProfileWithTelegramIdDto(Long telegramUserId, Set<ProfileDetail> details);
+    ProfileWithTelegramIdResponse mapToProfileWithTelegramIdDto(Long telegramUserId, Set<ProfileDetail> details);
 
     List<ProfileAchievementsResponse> mapToProfileAchievementsDtoList(List<Achievement> achievements);
 

@@ -8,7 +8,7 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 @Builder
-public class ProfileWithTelegramIdResponseDto {
+public class ProfileWithTelegramIdResponse {
 
     @JsonProperty("telegram_user_id")
     private final Long telegramUserId;

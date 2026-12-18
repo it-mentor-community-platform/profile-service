@@ -7,7 +7,7 @@ import com.itmentorcommunityplatform.profileservice.docs.UpsertInternalProfileDo
 import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateData;
 import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequest;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponse;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponse;
 import com.itmentorcommunityplatform.profileservice.service.InternalProfileService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -47,19 +47,19 @@ public class InternalProfileController {
 
     @GetMapping("/by-github-profile-url")
     @GetProfileByGithubUrlDocs
-    public ResponseEntity<ProfileWithTelegramIdResponseDto> getProfileByGitHubUrl(
+    public ResponseEntity<ProfileWithTelegramIdResponse> getProfileByGitHubUrl(
             @RequestParam("url") String gitHubUrl) {
 
-        ProfileWithTelegramIdResponseDto profile = internalProfileService.getProfileByGitHubUrl(gitHubUrl);
+        ProfileWithTelegramIdResponse profile = internalProfileService.getProfileByGitHubUrl(gitHubUrl);
         return ResponseEntity.ok(profile);
     }
 
     @GetMapping("/by-telegram-url")
     @GetProfileByTgUrlDocs
-    public ResponseEntity<ProfileWithTelegramIdResponseDto> getProfileByTgUrl(
+    public ResponseEntity<ProfileWithTelegramIdResponse> getProfileByTgUrl(
             @RequestParam("url") String tgUrl) {
 
-        ProfileWithTelegramIdResponseDto profile = internalProfileService.getProfileByTgUrl(tgUrl);
+        ProfileWithTelegramIdResponse profile = internalProfileService.getProfileByTgUrl(tgUrl);
         return ResponseEntity.ok(profile);
     }
 }
