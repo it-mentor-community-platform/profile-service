@@ -1,7 +1,7 @@
 package com.itmentorcommunityplatform.profileservice.docs;
 
 
-import com.itmentorcommunityplatform.profileservice.dto.request.ProfileUpdateRequestDto;
+import com.itmentorcommunityplatform.profileservice.dto.request.ProfileUpdateRequest;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -37,7 +37,7 @@ import java.lang.annotation.Target;
                 required = true,
                 content = @Content(
                         mediaType = "application/json",
-                        schema = @Schema(implementation = ProfileUpdateRequestDto.class),
+                        schema = @Schema(implementation = ProfileUpdateRequest.class),
                         examples = @ExampleObject(
                                 name = "Profile update example",
                                 value = """

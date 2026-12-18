@@ -3,7 +3,7 @@ package com.itmentorcommunityplatform.profileservice.controller;
 import com.itmentorcommunityplatform.profileservice.docs.GetCurrentProfileDocs;
 import com.itmentorcommunityplatform.profileservice.docs.GetUserProfileByIdDocs;
 import com.itmentorcommunityplatform.profileservice.docs.UpdateCurrentProfileDocs;
-import com.itmentorcommunityplatform.profileservice.dto.request.ProfileUpdateRequestDto;
+import com.itmentorcommunityplatform.profileservice.dto.request.ProfileUpdateRequest;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponseDto;
 import com.itmentorcommunityplatform.profileservice.exception.AccessDeniedException;
 import com.itmentorcommunityplatform.profileservice.service.CurrentProfileService;
@@ -35,7 +35,7 @@ public class ProfileController {
     public ResponseEntity<ProfileWithAchievementsResponseDto> updateCurrentProfile(
             @RequestHeader("X-Telegram-User-Id") Long telegramUserId,
             @RequestHeader("X-Telegram-Username") Optional<String> telegramUsername,
-            @Valid @RequestBody ProfileUpdateRequestDto dto) {
+            @Valid @RequestBody ProfileUpdateRequest dto) {
 
         if (dto.getDetails() != null && dto.getDetails().containsKey("telegram_url")) {
             throw new AccessDeniedException("invalid telegram_url field in the body");
