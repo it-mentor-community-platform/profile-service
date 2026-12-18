@@ -30,7 +30,7 @@ public class ReviewCreatedConsumer {
 
         try {
             reviewService.save(event);
-            achievementService.recheckAndAwardAchievements(reviewMapper.achievementDto(event));
+            achievementService.recheckAndAwardAchievements(reviewMapper.achievementData(event));
             log.info("Kafka Consumer: Successfully save review {}", event.getUrl());
         } catch (Exception e) {
             log.error("Kafka Consumer: Error processing event for review: {}",

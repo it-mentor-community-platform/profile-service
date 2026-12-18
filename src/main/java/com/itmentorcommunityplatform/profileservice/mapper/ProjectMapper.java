@@ -2,7 +2,7 @@ package com.itmentorcommunityplatform.profileservice.mapper;
 
 
 import com.itmentorcommunityplatform.profileservice.domain.Project;
-import com.itmentorcommunityplatform.profileservice.dto.AchievementDto;
+import com.itmentorcommunityplatform.profileservice.dto.AchievementData;
 import com.itmentorcommunityplatform.profileservice.dto.ProjectData;
 import com.itmentorcommunityplatform.profileservice.dto.event.ProjectCreatedEvent;
 import org.mapstruct.BeanMapping;
@@ -20,5 +20,5 @@ public interface ProjectMapper {
 
     @BeanMapping(ignoreByDefault = true)
     @Mapping(source = "authorTelegramUserId", target = "telegramUserId")
-    AchievementDto achievementDto(ProjectCreatedEvent projectCreatedEvent);
+    AchievementData achievementData(ProjectCreatedEvent projectCreatedEvent);
 }

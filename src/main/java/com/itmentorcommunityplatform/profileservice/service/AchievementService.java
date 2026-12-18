@@ -6,7 +6,7 @@ import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.achievement.AchievementCriteriaChecker;
 import com.itmentorcommunityplatform.profileservice.domain.achievement.AchievementStrategyRegistry;
 import com.itmentorcommunityplatform.profileservice.domain.type.AchievementType;
-import com.itmentorcommunityplatform.profileservice.dto.AchievementDto;
+import com.itmentorcommunityplatform.profileservice.dto.AchievementData;
 import com.itmentorcommunityplatform.profileservice.dto.request.AchievementsVisibleRequestDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.AchievementResponseDto;
 import com.itmentorcommunityplatform.profileservice.exception.AchievementAccessDeniedException;
@@ -37,7 +37,7 @@ public class AchievementService {
     private final ProfileRepository profileRepository;
     private final AchievementConfig achievementConfig;
 
-    public void recheckAndAwardAchievements(AchievementDto event) {
+    public void recheckAndAwardAchievements(AchievementData event) {
         profileService.getProfileForEvent(event).ifPresent(profile ->
                 transactionTemplate.executeWithoutResult(status -> {
                     for (AchievementType type : AchievementType.values()) {
@@ -99,7 +99,7 @@ public class AchievementService {
         );
     }
 
-    private void awardAchievement(AchievementDto event, AchievementType achievementType, Profile profile) {
+    private void awardAchievement(AchievementData event, AchievementType achievementType, Profile profile) {
         if (alreadyHasAchievement(profile.getId(), achievementType)) {
             log.info("Achievement issuance skipped: user (profileId: {}({})) already owns achievement of type: {}",
                     profile.getId(), event.telegramUserId(), achievementType);

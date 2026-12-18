@@ -37,8 +37,8 @@ public class AchievementController {
             @PathVariable AchievementType type
     ) {
 
-        var achievementDto = achievementService.setAchievementPublicity(telegramUserId, visible, type);
+        var achievementData = achievementService.setAchievementPublicity(telegramUserId, visible, type);
 
-        return ResponseEntity.ok(achievementDto);
+        return ResponseEntity.ok(achievementData);
     }
 }
