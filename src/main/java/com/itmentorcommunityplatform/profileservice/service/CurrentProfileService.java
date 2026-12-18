@@ -5,7 +5,7 @@ import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
 import com.itmentorcommunityplatform.profileservice.dto.request.ProfileUpdateRequest;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponse;
 import com.itmentorcommunityplatform.profileservice.exception.InvalidProfileUpdateException;
 import com.itmentorcommunityplatform.profileservice.exception.ProfileNotFoundException;
 import com.itmentorcommunityplatform.profileservice.mapper.ProfileMapper;
@@ -37,7 +37,7 @@ public class CurrentProfileService {
     private final ProfilePersistenceService profilePersistenceService;
 
     @Transactional
-    public ProfileWithAchievementsResponseDto updateCurrentProfile(Long telegramUserId, ProfileUpdateRequest dto, String telegramUsername) {
+    public ProfileWithAchievementsResponse updateCurrentProfile(Long telegramUserId, ProfileUpdateRequest dto, String telegramUsername) {
         return profileMetrics.getGetProfileTimer().record(() -> {
             try {
                 Map<String, String> newDetailsMap = dto.getDetails();
@@ -83,7 +83,7 @@ public class CurrentProfileService {
         });
     }
 
-    public ProfileWithAchievementsResponseDto getCurrentUserProfile(Long telegramUserId) {
+    public ProfileWithAchievementsResponse getCurrentUserProfile(Long telegramUserId) {
         return profileMetrics.getGetProfileTimer().record(() -> {
             log.info("Fetching profile for telegramUserId: {}", telegramUserId);
             try {
@@ -105,7 +105,7 @@ public class CurrentProfileService {
         });
     }
 
-    public ProfileWithAchievementsResponseDto getUserProfile(Long profileId) {
+    public ProfileWithAchievementsResponse getUserProfile(Long profileId) {
 
         Profile profile = profileRepository.findById(profileId)
                 .orElseThrow(() -> {

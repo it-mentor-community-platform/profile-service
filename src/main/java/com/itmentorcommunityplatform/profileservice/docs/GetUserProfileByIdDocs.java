@@ -1,7 +1,7 @@
 package com.itmentorcommunityplatform.profileservice.docs;
 
 
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -26,7 +26,7 @@ import java.lang.annotation.Target;
                 content = @Content(
                         mediaType = "application/json",
                         schema = @Schema(
-                                implementation = ProfileWithAchievementsResponseDto.class,
+                                implementation = ProfileWithAchievementsResponse.class,
                                 example = """
                                         {
                                           "profile_id": 1,

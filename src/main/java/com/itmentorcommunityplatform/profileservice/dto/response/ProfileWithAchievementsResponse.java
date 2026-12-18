@@ -10,7 +10,7 @@ import java.util.List;
 @Getter
 @RequiredArgsConstructor
 @Builder
-public class ProfileWithAchievementsResponseDto {
+public class ProfileWithAchievementsResponse {
 
     @JsonProperty("profile_id")
     private final Long profileId;

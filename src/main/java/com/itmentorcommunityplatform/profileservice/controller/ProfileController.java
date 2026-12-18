@@ -4,7 +4,7 @@ import com.itmentorcommunityplatform.profileservice.docs.GetCurrentProfileDocs;
 import com.itmentorcommunityplatform.profileservice.docs.GetUserProfileByIdDocs;
 import com.itmentorcommunityplatform.profileservice.docs.UpdateCurrentProfileDocs;
 import com.itmentorcommunityplatform.profileservice.dto.request.ProfileUpdateRequest;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponse;
 import com.itmentorcommunityplatform.profileservice.exception.AccessDeniedException;
 import com.itmentorcommunityplatform.profileservice.service.CurrentProfileService;
 import jakarta.validation.Valid;
@@ -23,16 +23,16 @@ public class ProfileController {
 
     @GetMapping
     @GetCurrentProfileDocs
-    public ResponseEntity<ProfileWithAchievementsResponseDto> getCurrentProfile(
+    public ResponseEntity<ProfileWithAchievementsResponse> getCurrentProfile(
             @RequestHeader("X-Telegram-User-Id") Long telegramUserId
     ) {
-        ProfileWithAchievementsResponseDto profileWithAchievementsResponseDto = currentProfileService.getCurrentUserProfile(telegramUserId);
-        return ResponseEntity.ok(profileWithAchievementsResponseDto);
+        ProfileWithAchievementsResponse profileWithAchievementsResponse = currentProfileService.getCurrentUserProfile(telegramUserId);
+        return ResponseEntity.ok(profileWithAchievementsResponse);
     }
 
     @PatchMapping
     @UpdateCurrentProfileDocs
-    public ResponseEntity<ProfileWithAchievementsResponseDto> updateCurrentProfile(
+    public ResponseEntity<ProfileWithAchievementsResponse> updateCurrentProfile(
             @RequestHeader("X-Telegram-User-Id") Long telegramUserId,
             @RequestHeader("X-Telegram-Username") Optional<String> telegramUsername,
             @Valid @RequestBody ProfileUpdateRequest dto) {
@@ -41,14 +41,14 @@ public class ProfileController {
             throw new AccessDeniedException("invalid telegram_url field in the body");
         }
 
-        ProfileWithAchievementsResponseDto response = currentProfileService.updateCurrentProfile(telegramUserId, dto, telegramUsername.orElse(null));
+        ProfileWithAchievementsResponse response = currentProfileService.updateCurrentProfile(telegramUserId, dto, telegramUsername.orElse(null));
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("/{id}")
     @GetUserProfileByIdDocs
-    public ResponseEntity<ProfileWithAchievementsResponseDto> getUserProfile(@PathVariable("id") Long profileId) {
-        ProfileWithAchievementsResponseDto userProfile = currentProfileService.getUserProfile(profileId);
+    public ResponseEntity<ProfileWithAchievementsResponse> getUserProfile(@PathVariable("id") Long profileId) {
+        ProfileWithAchievementsResponse userProfile = currentProfileService.getUserProfile(profileId);
         return ResponseEntity.ok(userProfile);
     }
 }
