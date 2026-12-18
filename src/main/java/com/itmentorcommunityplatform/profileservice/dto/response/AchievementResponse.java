@@ -8,7 +8,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class AchievementResponseDto {
+public class AchievementResponse {
     AchievementType type;
 
     @JsonProperty("earned_timestamp")
