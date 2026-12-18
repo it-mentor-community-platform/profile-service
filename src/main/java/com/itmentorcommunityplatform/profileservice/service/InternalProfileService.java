@@ -3,7 +3,7 @@ package com.itmentorcommunityplatform.profileservice.service;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateData;
 import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequest;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponse;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
 import com.itmentorcommunityplatform.profileservice.exception.ProfileAlreadyExistException;
 import com.itmentorcommunityplatform.profileservice.exception.ProfileNotFoundException;
@@ -34,7 +34,7 @@ public class InternalProfileService {
     private final TelegramProfileUrlValidator telegramProfileUrlValidator;
     private final ProfilePersistenceService profilePersistenceService;
 
-    public ProfileInsertInternalResponseDto insertProfileInternal(ProfileInsertInternalRequest dto) {
+    public ProfileInsertInternalResponse insertProfileInternal(ProfileInsertInternalRequest dto) {
 
         Long telegramUserId = dto.telegramUserId();
 
@@ -53,7 +53,7 @@ public class InternalProfileService {
 
         log.info("New profile inserted: {}", profile);
 
-        return new ProfileInsertInternalResponseDto(
+        return new ProfileInsertInternalResponse(
                 profile.getId(),
                 profile.getTelegramUserId(),
                 profileMapper.mapToProfileDetailsDto(profile.getDetails())
@@ -87,7 +87,7 @@ public class InternalProfileService {
             log.info("New profile inserted: {}", profile);
         }
 
-        return new ProfileUpdateData(new ProfileInsertInternalResponseDto(
+        return new ProfileUpdateData(new ProfileInsertInternalResponse(
                 profile.getId(),
                 profile.getTelegramUserId(),
                 profileMapper.mapToProfileDetailsDto(profile.getDetails())),

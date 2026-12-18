@@ -6,7 +6,7 @@ import com.itmentorcommunityplatform.profileservice.docs.InsertInternalProfileDo
 import com.itmentorcommunityplatform.profileservice.docs.UpsertInternalProfileDocs;
 import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateData;
 import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequest;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponse;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
 import com.itmentorcommunityplatform.profileservice.service.InternalProfileService;
 import jakarta.validation.Valid;
@@ -24,22 +24,22 @@ public class InternalProfileController {
 
     @PostMapping
     @InsertInternalProfileDocs
-    public ResponseEntity<ProfileInsertInternalResponseDto> insertProfile(
+    public ResponseEntity<ProfileInsertInternalResponse> insertProfile(
             @Valid @RequestBody ProfileInsertInternalRequest dto) {
 
-        ProfileInsertInternalResponseDto profile = internalProfileService.insertProfileInternal(dto);
+        ProfileInsertInternalResponse profile = internalProfileService.insertProfileInternal(dto);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(profile);
     }
 
     @PutMapping
     @UpsertInternalProfileDocs
-    public ResponseEntity<ProfileInsertInternalResponseDto> upsertProfile(
+    public ResponseEntity<ProfileInsertInternalResponse> upsertProfile(
             @Valid @RequestBody ProfileInsertInternalRequest dto) {
 
         ProfileUpdateData profileUpdateData = internalProfileService.upsertProfileInternal(dto);
 
-        ProfileInsertInternalResponseDto profile = profileUpdateData.profileDto();
+        ProfileInsertInternalResponse profile = profileUpdateData.profileDto();
 
         HttpStatus httpStatus = profileUpdateData.isProfileWasExist() ? HttpStatus.OK : HttpStatus.CREATED;
         return ResponseEntity.status(httpStatus).body(profile);

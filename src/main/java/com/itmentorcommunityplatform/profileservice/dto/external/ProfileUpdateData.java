@@ -1,9 +1,9 @@
 package com.itmentorcommunityplatform.profileservice.dto.external;
 
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponse;
 
 public record ProfileUpdateData(
-        ProfileInsertInternalResponseDto profileDto,
+        ProfileInsertInternalResponse profileDto,
         boolean isProfileWasExist
 ) {
 }
