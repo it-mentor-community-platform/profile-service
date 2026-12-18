@@ -82,13 +82,6 @@ public class ProfileService {
         if (event.getTelegramUsername() != null && !event.getTelegramUsername().isBlank()) {
             newDetails.put(ProfileDetailType.TELEGRAM_URL.getDetailName(), "https://t.me/" + event.getTelegramUsername());
         }
-        if (event.getFirstName() != null && !event.getFirstName().isBlank()) {
-            newDetails.put(ProfileDetailType.FIRST_NAME.getDetailName(), event.getFirstName());
-        }
-        if (event.getLastName() != null && !event.getLastName().isBlank()) {
-            newDetails.put(ProfileDetailType.LAST_NAME.getDetailName(), event.getLastName());
-        }
-
         if (newDetails.isEmpty()) {
             log.info("No details provided. Nothing to update for telegramUserId: {}", telegramUserId);
             return;
