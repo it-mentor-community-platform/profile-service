@@ -2,7 +2,7 @@ package com.itmentorcommunityplatform.profileservice.service;
 
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateData;
-import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequestDto;
+import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequest;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponseDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
 import com.itmentorcommunityplatform.profileservice.exception.ProfileAlreadyExistException;
@@ -34,7 +34,7 @@ public class InternalProfileService {
     private final TelegramProfileUrlValidator telegramProfileUrlValidator;
     private final ProfilePersistenceService profilePersistenceService;
 
-    public ProfileInsertInternalResponseDto insertProfileInternal(ProfileInsertInternalRequestDto dto) {
+    public ProfileInsertInternalResponseDto insertProfileInternal(ProfileInsertInternalRequest dto) {
 
         Long telegramUserId = dto.telegramUserId();
 
@@ -61,7 +61,7 @@ public class InternalProfileService {
     }
 
     @Transactional
-    public ProfileUpdateData upsertProfileInternal(ProfileInsertInternalRequestDto dto) {
+    public ProfileUpdateData upsertProfileInternal(ProfileInsertInternalRequest dto) {
         Long telegramUserId = dto.telegramUserId();
 
         log.info("Starting upsert profile for telegramId: {}", telegramUserId);
@@ -126,7 +126,7 @@ public class InternalProfileService {
         return profileMapper.mapToProfileWithTelegramIdDto(profile.getTelegramUserId(), profile.getDetails());
     }
 
-    private Map<String, String> validateAndTransformDetailsToMapFromDto(ProfileInsertInternalRequestDto.Details detailsFromDto) {
+    private Map<String, String> validateAndTransformDetailsToMapFromDto(ProfileInsertInternalRequest.Details detailsFromDto) {
         Map<String, String> detailsFromDtoRequest = detailsFromDto.getMap();
         profileHelperService.validateDetails(detailsFromDtoRequest);
         return detailsFromDtoRequest;

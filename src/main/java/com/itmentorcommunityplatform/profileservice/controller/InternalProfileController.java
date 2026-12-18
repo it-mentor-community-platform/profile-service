@@ -5,7 +5,7 @@ import com.itmentorcommunityplatform.profileservice.docs.GetProfileByTgUrlDocs;
 import com.itmentorcommunityplatform.profileservice.docs.InsertInternalProfileDocs;
 import com.itmentorcommunityplatform.profileservice.docs.UpsertInternalProfileDocs;
 import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateData;
-import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequestDto;
+import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequest;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponseDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
 import com.itmentorcommunityplatform.profileservice.service.InternalProfileService;
@@ -25,7 +25,7 @@ public class InternalProfileController {
     @PostMapping
     @InsertInternalProfileDocs
     public ResponseEntity<ProfileInsertInternalResponseDto> insertProfile(
-            @Valid @RequestBody ProfileInsertInternalRequestDto dto) {
+            @Valid @RequestBody ProfileInsertInternalRequest dto) {
 
         ProfileInsertInternalResponseDto profile = internalProfileService.insertProfileInternal(dto);
 
@@ -35,7 +35,7 @@ public class InternalProfileController {
     @PutMapping
     @UpsertInternalProfileDocs
     public ResponseEntity<ProfileInsertInternalResponseDto> upsertProfile(
-            @Valid @RequestBody ProfileInsertInternalRequestDto dto) {
+            @Valid @RequestBody ProfileInsertInternalRequest dto) {
 
         ProfileUpdateData profileUpdateData = internalProfileService.upsertProfileInternal(dto);
 

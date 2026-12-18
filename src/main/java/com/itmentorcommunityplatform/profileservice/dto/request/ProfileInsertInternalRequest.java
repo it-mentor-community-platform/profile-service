@@ -11,7 +11,7 @@ import lombok.Getter;
 import java.util.HashMap;
 import java.util.Map;
 
-public record ProfileInsertInternalRequestDto(
+public record ProfileInsertInternalRequest(
 
         @NotNull(message = "'telegram_user_id' must be provided")
         @JsonProperty("telegram_user_id")
