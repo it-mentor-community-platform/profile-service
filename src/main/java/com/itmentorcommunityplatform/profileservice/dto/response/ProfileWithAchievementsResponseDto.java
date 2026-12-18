@@ -20,6 +20,6 @@ public class ProfileWithAchievementsResponseDto {
 
     private final ProfileDetailsResponseDto details;
 
-    private final List<ProfileAchievementsResponseDto> achievements;
+    private final List<ProfileAchievementsResponse> achievements;
 
 }

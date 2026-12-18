@@ -3,7 +3,7 @@ package com.itmentorcommunityplatform.profileservice.mapper;
 import com.itmentorcommunityplatform.profileservice.domain.Achievement;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileAchievementsResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileAchievementsResponse;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponseDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponseDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
@@ -25,7 +25,7 @@ public interface ProfileMapper {
 
     ProfileWithTelegramIdResponseDto mapToProfileWithTelegramIdDto(Long telegramUserId, Set<ProfileDetail> details);
 
-    List<ProfileAchievementsResponseDto> mapToProfileAchievementsDtoList(List<Achievement> achievements);
+    List<ProfileAchievementsResponse> mapToProfileAchievementsDtoList(List<Achievement> achievements);
 
     default ProfileDetailsResponseDto mapToProfileDetailsDto(Set<ProfileDetail> details) {
 
