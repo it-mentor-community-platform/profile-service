@@ -1,7 +1,7 @@
 package com.itmentorcommunityplatform.profileservice.controller;
 
 import com.itmentorcommunityplatform.profileservice.docs.GetAllProfilesDocs;
-import com.itmentorcommunityplatform.profileservice.dto.response.AllProfilesPaginatedResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.AllProfilesPaginatedResponse;
 import com.itmentorcommunityplatform.profileservice.exception.AccessDeniedException;
 import com.itmentorcommunityplatform.profileservice.service.AdminProfileService;
 import jakarta.validation.constraints.Min;
@@ -21,10 +21,10 @@ public class ProfileAdminController {
 
     @GetMapping("/profiles")
     @GetAllProfilesDocs
-    public ResponseEntity<AllProfilesPaginatedResponseDto> getAllProfiles(@RequestParam("page_size") @Min(1) int pageSize,
-                                                                          @RequestParam("page_number") @Min(1) int pageNumber,
-                                                                          @RequestParam(required = false) Map<String, String> detailFilters,
-                                                                          @RequestHeader(value = "X-User-Roles", required = false) List<String> roles) {
+    public ResponseEntity<AllProfilesPaginatedResponse> getAllProfiles(@RequestParam("page_size") @Min(1) int pageSize,
+                                                                       @RequestParam("page_number") @Min(1) int pageNumber,
+                                                                       @RequestParam(required = false) Map<String, String> detailFilters,
+                                                                       @RequestHeader(value = "X-User-Roles", required = false) List<String> roles) {
 
 
         if (roles == null || roles.stream().noneMatch(r -> r.equalsIgnoreCase("ADMIN"))) {
@@ -34,7 +34,7 @@ public class ProfileAdminController {
         detailFilters.remove("page_size");
         detailFilters.remove("page_number");
 
-        AllProfilesPaginatedResponseDto allProfiles = adminProfileService.getAllProfiles(pageSize, pageNumber, detailFilters);
+        AllProfilesPaginatedResponse allProfiles = adminProfileService.getAllProfiles(pageSize, pageNumber, detailFilters);
 
         return ResponseEntity.ok(allProfiles);
     }

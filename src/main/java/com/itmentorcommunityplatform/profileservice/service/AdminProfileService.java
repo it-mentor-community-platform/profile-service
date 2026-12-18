@@ -4,10 +4,10 @@ import com.itmentorcommunityplatform.profileservice.client.AuthServiceClient;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.Role;
-import com.itmentorcommunityplatform.profileservice.dto.external.UserWithRolesResponseDto;
-import com.itmentorcommunityplatform.profileservice.dto.response.AllProfilesPaginatedResponseDto;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponseDto;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithRolesResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.external.UserWithRolesResponse;
+import com.itmentorcommunityplatform.profileservice.dto.response.AllProfilesPaginatedResponse;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponse;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithRolesResponse;
 import com.itmentorcommunityplatform.profileservice.exception.InvalidPaginationException;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
@@ -27,9 +27,9 @@ public class AdminProfileService {
     private final ProfileHelperService profileHelperService;
     private final AuthServiceClient authServiceClient;
 
-    public AllProfilesPaginatedResponseDto getAllProfiles(int pageSize,
-                                                          int pageNumber,
-                                                          Map<String, String> detailFilters) {
+    public AllProfilesPaginatedResponse getAllProfiles(int pageSize,
+                                                       int pageNumber,
+                                                       Map<String, String> detailFilters) {
 
         List<Profile> allProfilesPaginated;
         Long allProfilesCount;
@@ -64,7 +64,7 @@ public class AdminProfileService {
         }
 
         try {
-            return new AllProfilesPaginatedResponseDto(
+            return new AllProfilesPaginatedResponse(
                     allProfilesCount,
                     totalPageCount,
                     allProfilesPaginated.size(),
@@ -77,7 +77,7 @@ public class AdminProfileService {
         }
     }
 
-    private List<ProfileWithRolesResponseDto> enrichProfilesWithRoles(List<Profile> profiles) {
+    private List<ProfileWithRolesResponse> enrichProfilesWithRoles(List<Profile> profiles) {
         if (profiles == null || profiles.isEmpty()) {
             return List.of();
         }
@@ -86,20 +86,20 @@ public class AdminProfileService {
                 .map(Profile::getTelegramUserId)
                 .toList();
 
-        List<UserWithRolesResponseDto> userRoles = authServiceClient.getAllUsers(telegramIds);
+        List<UserWithRolesResponse> userRoles = authServiceClient.getAllUsers(telegramIds);
 
         Map<Long, List<Role>> rolesById = userRoles.stream()
                 .collect(Collectors.toMap(
-                        UserWithRolesResponseDto::telegramUserId,
+                        UserWithRolesResponse::telegramUserId,
                         user -> user.roles().stream()
                                 .map(role -> Role.valueOf(role.toUpperCase()))
                                 .toList()
                 ));
 
         return profiles.stream()
-                .map(profile -> new ProfileWithRolesResponseDto(
+                .map(profile -> new ProfileWithRolesResponse(
                         profile.getId(),
-                        new ProfileDetailsResponseDto(profile.getDetails().stream()
+                        new ProfileDetailsResponse(profile.getDetails().stream()
                                 .collect(Collectors.toMap(
                                         ProfileDetail::getDetailName,
                                         ProfileDetail::getDetailValue

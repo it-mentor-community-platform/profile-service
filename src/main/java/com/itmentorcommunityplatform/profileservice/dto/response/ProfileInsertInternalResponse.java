@@ -2,7 +2,7 @@ package com.itmentorcommunityplatform.profileservice.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public record ProfileInsertInternalResponseDto(
+public record ProfileInsertInternalResponse(
         @JsonProperty("id")
         Long id,
 
@@ -10,6 +10,6 @@ public record ProfileInsertInternalResponseDto(
         Long telegramId,
 
         @JsonProperty("details")
-        ProfileDetailsResponseDto details
+        ProfileDetailsResponse details
 ) {
 }

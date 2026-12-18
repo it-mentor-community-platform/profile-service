@@ -1,11 +1,10 @@
 package service;
 
 import com.itmentorcommunityplatform.profileservice.ProfileServiceApplication;
-import com.itmentorcommunityplatform.profileservice.consumer.*;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
-import com.itmentorcommunityplatform.profileservice.dto.request.ProfileUpdateRequestDto;
+import com.itmentorcommunityplatform.profileservice.dto.request.ProfileUpdateRequest;
 import com.itmentorcommunityplatform.profileservice.exception.InvalidProfileUpdateException;
 import com.itmentorcommunityplatform.profileservice.exception.ValidationException;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileDetailRepository;
@@ -156,7 +155,7 @@ class ProfilePersistenceServiceTest {
     @Test
     @DisplayName("Обновление профиля: First name более 64 символов не пропускается")
     void shouldNotSkipFirstName_WhenItMoreThanSixtyFourCharacters() {
-        ProfileUpdateRequestDto dto = new ProfileUpdateRequestDto();
+        ProfileUpdateRequest dto = new ProfileUpdateRequest();
         dto.addDetail(FIRST_NAME, BAD_TEST_NAME);
 
         Assert.assertThrows(
@@ -168,7 +167,7 @@ class ProfilePersistenceServiceTest {
     @Test
     @DisplayName("Обновление профиля: Last name более 64 символов не пропускается")
     void shouldNotSkipLastName_WhenItMoreThanSixtyFourCharacters() {
-        ProfileUpdateRequestDto dto = new ProfileUpdateRequestDto();
+        ProfileUpdateRequest dto = new ProfileUpdateRequest();
         dto.addDetail(LAST_NAME, BAD_TEST_NAME);
 
         Assert.assertThrows(
@@ -184,7 +183,7 @@ class ProfilePersistenceServiceTest {
         Profile profile = profilePersistenceService
                 .createProfile(TEST_TELEGRAM_USER_ID, FIRST_NAME_DETAIL);
 
-        ProfileUpdateRequestDto dto = new ProfileUpdateRequestDto();
+        ProfileUpdateRequest dto = new ProfileUpdateRequest();
         dto.addDetail(GITHUB_URL, TEST_GITHUB_URL);
 
         Assert.assertThrows(

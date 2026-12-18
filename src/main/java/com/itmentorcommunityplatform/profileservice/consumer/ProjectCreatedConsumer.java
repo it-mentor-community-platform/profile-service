@@ -30,7 +30,7 @@ public class ProjectCreatedConsumer {
         try {
             profileDetailService.upsertGithubProfileUrl(event.getAuthorTelegramUserId(), event.getGithubRepositoryUrl());
             projectService.createdProject(event);
-            achievementService.recheckAndAwardAchievements(projectMapper.achievementDto(event));
+            achievementService.recheckAndAwardAchievements(projectMapper.achievementData(event));
             log.info("Kafka Consumer: Successfully processed event for user {}", event.getAuthorTelegramUserId());
         } catch (Exception e) {
             log.error("Kafka Consumer: Error processing event for user: {}",

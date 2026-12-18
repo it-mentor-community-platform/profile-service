@@ -10,7 +10,7 @@ import java.util.List;
 @Getter
 @RequiredArgsConstructor
 @Builder
-public class ProfileWithAchievementsResponseDto {
+public class ProfileWithAchievementsResponse {
 
     @JsonProperty("profile_id")
     private final Long profileId;
@@ -18,8 +18,8 @@ public class ProfileWithAchievementsResponseDto {
     @JsonProperty("telegram_user_id")
     private final Long telegramUserId;
 
-    private final ProfileDetailsResponseDto details;
+    private final ProfileDetailsResponse details;
 
-    private final List<ProfileAchievementsResponseDto> achievements;
+    private final List<ProfileAchievementsResponse> achievements;
 
 }

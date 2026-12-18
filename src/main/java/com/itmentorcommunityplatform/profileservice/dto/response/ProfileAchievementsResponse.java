@@ -7,7 +7,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class ProfileAchievementsResponseDto {
+public class ProfileAchievementsResponse {
 
     @JsonProperty("type")
     private final AchievementType achievementType;

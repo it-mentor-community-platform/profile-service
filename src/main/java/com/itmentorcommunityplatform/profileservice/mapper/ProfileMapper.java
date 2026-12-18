@@ -3,10 +3,10 @@ package com.itmentorcommunityplatform.profileservice.mapper;
 import com.itmentorcommunityplatform.profileservice.domain.Achievement;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileAchievementsResponseDto;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponseDto;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponseDto;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileAchievementsResponse;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponse;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponse;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -18,21 +18,21 @@ import java.util.Set;
 public interface ProfileMapper {
 
     @Mapping(target = "profileId", source = "profile.id")
-    ProfileWithAchievementsResponseDto mapToProfileWithAchievementsDto(
+    ProfileWithAchievementsResponse mapToProfileWithAchievements(
             Profile profile,
             List<Achievement> achievements
     );
 
-    ProfileWithTelegramIdResponseDto mapToProfileWithTelegramIdDto(Long telegramUserId, Set<ProfileDetail> details);
+    ProfileWithTelegramIdResponse mapToProfileWithTelegramId(Long telegramUserId, Set<ProfileDetail> details);
 
-    List<ProfileAchievementsResponseDto> mapToProfileAchievementsDtoList(List<Achievement> achievements);
+    List<ProfileAchievementsResponse> mapToProfileAchievementsList(List<Achievement> achievements);
 
-    default ProfileDetailsResponseDto mapToProfileDetailsDto(Set<ProfileDetail> details) {
+    default ProfileDetailsResponse mapToProfileDetails(Set<ProfileDetail> details) {
 
         HashMap<String, Object> map = new HashMap<>();
 
         details.forEach(detail -> map.put(detail.getDetailName(), detail.getDetailValue()));
 
-        return new ProfileDetailsResponseDto(map);
+        return new ProfileDetailsResponse(map);
     }
 }

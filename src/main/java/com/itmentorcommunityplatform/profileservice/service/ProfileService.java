@@ -2,7 +2,7 @@ package com.itmentorcommunityplatform.profileservice.service;
 
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
-import com.itmentorcommunityplatform.profileservice.dto.AchievementDto;
+import com.itmentorcommunityplatform.profileservice.dto.AchievementData;
 import com.itmentorcommunityplatform.profileservice.dto.event.UserAuthenticatedEvent;
 import com.itmentorcommunityplatform.profileservice.dto.event.UserCreatedEvent;
 import com.itmentorcommunityplatform.profileservice.exception.ProfileNotFoundException;
@@ -100,7 +100,7 @@ public class ProfileService {
     }
 
     @Transactional(readOnly = true)
-    public Optional<Profile> getProfileForEvent(AchievementDto event) {
+    public Optional<Profile> getProfileForEvent(AchievementData event) {
         if (event == null || event.telegramUserId() == null) {
             log.warn("Received empty event or null author ID");
             return Optional.empty();

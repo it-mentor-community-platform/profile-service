@@ -1,6 +1,6 @@
 package com.itmentorcommunityplatform.profileservice.client;
 
-import com.itmentorcommunityplatform.profileservice.dto.external.UserWithRolesResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.external.UserWithRolesResponse;
 import feign.FeignException;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.retry.annotation.Retryable;
@@ -14,7 +14,7 @@ public interface AuthServiceClient {
 
     @Retryable(retryFor = FeignException.class)
     @GetMapping("/internal/users")
-    List<UserWithRolesResponseDto> getAllUsers(
+    List<UserWithRolesResponse> getAllUsers(
             @RequestParam(value = "telegram_user_ids") List<Long> ids
     );
 }

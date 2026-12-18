@@ -1,10 +1,10 @@
 package com.itmentorcommunityplatform.profileservice.service;
 
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
-import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateDto;
-import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequestDto;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponseDto;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateData;
+import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequest;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponse;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponse;
 import com.itmentorcommunityplatform.profileservice.exception.ProfileAlreadyExistException;
 import com.itmentorcommunityplatform.profileservice.exception.ProfileNotFoundException;
 import com.itmentorcommunityplatform.profileservice.mapper.ProfileMapper;
@@ -34,7 +34,7 @@ public class InternalProfileService {
     private final TelegramProfileUrlValidator telegramProfileUrlValidator;
     private final ProfilePersistenceService profilePersistenceService;
 
-    public ProfileInsertInternalResponseDto insertProfileInternal(ProfileInsertInternalRequestDto dto) {
+    public ProfileInsertInternalResponse insertProfileInternal(ProfileInsertInternalRequest dto) {
 
         Long telegramUserId = dto.telegramUserId();
 
@@ -53,15 +53,15 @@ public class InternalProfileService {
 
         log.info("New profile inserted: {}", profile);
 
-        return new ProfileInsertInternalResponseDto(
+        return new ProfileInsertInternalResponse(
                 profile.getId(),
                 profile.getTelegramUserId(),
-                profileMapper.mapToProfileDetailsDto(profile.getDetails())
+                profileMapper.mapToProfileDetails(profile.getDetails())
         );
     }
 
     @Transactional
-    public ProfileUpdateDto upsertProfileInternal(ProfileInsertInternalRequestDto dto) {
+    public ProfileUpdateData upsertProfileInternal(ProfileInsertInternalRequest dto) {
         Long telegramUserId = dto.telegramUserId();
 
         log.info("Starting upsert profile for telegramId: {}", telegramUserId);
@@ -87,15 +87,15 @@ public class InternalProfileService {
             log.info("New profile inserted: {}", profile);
         }
 
-        return new ProfileUpdateDto(new ProfileInsertInternalResponseDto(
+        return new ProfileUpdateData(new ProfileInsertInternalResponse(
                 profile.getId(),
                 profile.getTelegramUserId(),
-                profileMapper.mapToProfileDetailsDto(profile.getDetails())),
+                profileMapper.mapToProfileDetails(profile.getDetails())),
                 isExist
         );
     }
 
-    public ProfileWithTelegramIdResponseDto getProfileByGitHubUrl(String gitHubUrl) {
+    public ProfileWithTelegramIdResponse getProfileByGitHubUrl(String gitHubUrl) {
 
         githubProfileUrlValidator.validate(gitHubUrl);
 
@@ -108,10 +108,10 @@ public class InternalProfileService {
                 });
 
 
-        return profileMapper.mapToProfileWithTelegramIdDto(profile.getTelegramUserId(), profile.getDetails());
+        return profileMapper.mapToProfileWithTelegramId(profile.getTelegramUserId(), profile.getDetails());
     }
 
-    public ProfileWithTelegramIdResponseDto getProfileByTgUrl(String tgUrl) {
+    public ProfileWithTelegramIdResponse getProfileByTgUrl(String tgUrl) {
 
         telegramProfileUrlValidator.validate(tgUrl);
 
@@ -123,10 +123,10 @@ public class InternalProfileService {
                     return new ProfileNotFoundException("Profile not found");
                 });
 
-        return profileMapper.mapToProfileWithTelegramIdDto(profile.getTelegramUserId(), profile.getDetails());
+        return profileMapper.mapToProfileWithTelegramId(profile.getTelegramUserId(), profile.getDetails());
     }
 
-    private Map<String, String> validateAndTransformDetailsToMapFromDto(ProfileInsertInternalRequestDto.Details detailsFromDto) {
+    private Map<String, String> validateAndTransformDetailsToMapFromDto(ProfileInsertInternalRequest.Details detailsFromDto) {
         Map<String, String> detailsFromDtoRequest = detailsFromDto.getMap();
         profileHelperService.validateDetails(detailsFromDtoRequest);
         return detailsFromDtoRequest;
