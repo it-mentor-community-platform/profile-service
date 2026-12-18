@@ -22,5 +22,5 @@ public class AllProfilesPaginatedResponse {
     @JsonProperty("page_number")
     private final Integer pageNumber;
 
-    private final List<ProfileWithRolesResponseDto> items;
+    private final List<ProfileWithRolesResponse> items;
 }

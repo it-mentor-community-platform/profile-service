@@ -9,7 +9,7 @@ import java.util.List;
 
 @Getter
 @RequiredArgsConstructor
-public class ProfileWithRolesResponseDto {
+public class ProfileWithRolesResponse {
     @JsonProperty("telegram_user_id")
     private final Long telegramUserId;
 

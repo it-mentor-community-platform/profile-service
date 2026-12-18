@@ -7,7 +7,7 @@ import com.itmentorcommunityplatform.profileservice.domain.type.Role;
 import com.itmentorcommunityplatform.profileservice.dto.external.UserWithRolesResponse;
 import com.itmentorcommunityplatform.profileservice.dto.response.AllProfilesPaginatedResponse;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponse;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithRolesResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithRolesResponse;
 import com.itmentorcommunityplatform.profileservice.exception.InvalidPaginationException;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
@@ -77,7 +77,7 @@ public class AdminProfileService {
         }
     }
 
-    private List<ProfileWithRolesResponseDto> enrichProfilesWithRoles(List<Profile> profiles) {
+    private List<ProfileWithRolesResponse> enrichProfilesWithRoles(List<Profile> profiles) {
         if (profiles == null || profiles.isEmpty()) {
             return List.of();
         }
@@ -97,7 +97,7 @@ public class AdminProfileService {
                 ));
 
         return profiles.stream()
-                .map(profile -> new ProfileWithRolesResponseDto(
+                .map(profile -> new ProfileWithRolesResponse(
                         profile.getId(),
                         new ProfileDetailsResponse(profile.getDetails().stream()
                                 .collect(Collectors.toMap(
