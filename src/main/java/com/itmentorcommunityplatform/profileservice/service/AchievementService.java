@@ -7,7 +7,7 @@ import com.itmentorcommunityplatform.profileservice.domain.achievement.Achieveme
 import com.itmentorcommunityplatform.profileservice.domain.achievement.AchievementStrategyRegistry;
 import com.itmentorcommunityplatform.profileservice.domain.type.AchievementType;
 import com.itmentorcommunityplatform.profileservice.dto.AchievementData;
-import com.itmentorcommunityplatform.profileservice.dto.request.AchievementsVisibleRequestDto;
+import com.itmentorcommunityplatform.profileservice.dto.request.AchievementsVisibleRequest;
 import com.itmentorcommunityplatform.profileservice.dto.response.AchievementResponseDto;
 import com.itmentorcommunityplatform.profileservice.exception.AchievementAccessDeniedException;
 import com.itmentorcommunityplatform.profileservice.exception.ProfileNotFoundException;
@@ -77,7 +77,7 @@ public class AchievementService {
 
     @Transactional
     public AchievementResponseDto setAchievementPublicity(Long telegramUserId,
-                                                          AchievementsVisibleRequestDto visibility,
+                                                          AchievementsVisibleRequest visibility,
                                                           AchievementType type) {
 
         Profile profile = profileService.getProfileByTelegramIdOrThrow(telegramUserId);

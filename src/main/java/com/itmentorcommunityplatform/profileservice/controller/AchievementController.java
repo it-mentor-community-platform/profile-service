@@ -4,7 +4,7 @@ package com.itmentorcommunityplatform.profileservice.controller;
 import com.itmentorcommunityplatform.profileservice.docs.GetProfileAchievementsDocs;
 import com.itmentorcommunityplatform.profileservice.docs.SetAchievementVisibilityDocs;
 import com.itmentorcommunityplatform.profileservice.domain.type.AchievementType;
-import com.itmentorcommunityplatform.profileservice.dto.request.AchievementsVisibleRequestDto;
+import com.itmentorcommunityplatform.profileservice.dto.request.AchievementsVisibleRequest;
 import com.itmentorcommunityplatform.profileservice.dto.response.AchievementResponseDto;
 import com.itmentorcommunityplatform.profileservice.service.AchievementService;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +33,7 @@ public class AchievementController {
     @SetAchievementVisibilityDocs
     public ResponseEntity<AchievementResponseDto> setAchievementVisibility(
             @RequestHeader("X-Telegram-User-Id") Long telegramUserId,
-            @RequestBody AchievementsVisibleRequestDto visible,
+            @RequestBody AchievementsVisibleRequest visible,
             @PathVariable AchievementType type
     ) {
 
