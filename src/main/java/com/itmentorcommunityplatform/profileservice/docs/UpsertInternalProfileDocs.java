@@ -1,7 +1,7 @@
 package com.itmentorcommunityplatform.profileservice.docs;
 
 import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequest;
-import com.itmentorcommunityplatform.profileservice.dto.response.ErrorResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ErrorResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
@@ -72,7 +72,7 @@ import java.lang.annotation.Target;
                 responseCode = "500",
                 description = "An unexpected error occurred",
                 content = @Content(
-                        schema = @Schema(implementation = ErrorResponseDto.class))
+                        schema = @Schema(implementation = ErrorResponse.class))
         ),
         @ApiResponse(
                 responseCode = "400",
