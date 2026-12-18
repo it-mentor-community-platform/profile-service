@@ -4,7 +4,7 @@ import com.itmentorcommunityplatform.profileservice.docs.GetProfileByGithubUrlDo
 import com.itmentorcommunityplatform.profileservice.docs.GetProfileByTgUrlDocs;
 import com.itmentorcommunityplatform.profileservice.docs.InsertInternalProfileDocs;
 import com.itmentorcommunityplatform.profileservice.docs.UpsertInternalProfileDocs;
-import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateDto;
+import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateData;
 import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequestDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponseDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
@@ -37,11 +37,11 @@ public class InternalProfileController {
     public ResponseEntity<ProfileInsertInternalResponseDto> upsertProfile(
             @Valid @RequestBody ProfileInsertInternalRequestDto dto) {
 
-        ProfileUpdateDto profileUpdateDto = internalProfileService.upsertProfileInternal(dto);
+        ProfileUpdateData profileUpdateData = internalProfileService.upsertProfileInternal(dto);
 
-        ProfileInsertInternalResponseDto profile = profileUpdateDto.profileDto();
+        ProfileInsertInternalResponseDto profile = profileUpdateData.profileDto();
 
-        HttpStatus httpStatus = profileUpdateDto.isProfileWasExist() ? HttpStatus.OK : HttpStatus.CREATED;
+        HttpStatus httpStatus = profileUpdateData.isProfileWasExist() ? HttpStatus.OK : HttpStatus.CREATED;
         return ResponseEntity.status(httpStatus).body(profile);
     }
 

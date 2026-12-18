@@ -1,7 +1,7 @@
 package com.itmentorcommunityplatform.profileservice.service;
 
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
-import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateDto;
+import com.itmentorcommunityplatform.profileservice.dto.external.ProfileUpdateData;
 import com.itmentorcommunityplatform.profileservice.dto.request.ProfileInsertInternalRequestDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileInsertInternalResponseDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
@@ -61,7 +61,7 @@ public class InternalProfileService {
     }
 
     @Transactional
-    public ProfileUpdateDto upsertProfileInternal(ProfileInsertInternalRequestDto dto) {
+    public ProfileUpdateData upsertProfileInternal(ProfileInsertInternalRequestDto dto) {
         Long telegramUserId = dto.telegramUserId();
 
         log.info("Starting upsert profile for telegramId: {}", telegramUserId);
@@ -87,7 +87,7 @@ public class InternalProfileService {
             log.info("New profile inserted: {}", profile);
         }
 
-        return new ProfileUpdateDto(new ProfileInsertInternalResponseDto(
+        return new ProfileUpdateData(new ProfileInsertInternalResponseDto(
                 profile.getId(),
                 profile.getTelegramUserId(),
                 profileMapper.mapToProfileDetailsDto(profile.getDetails())),
