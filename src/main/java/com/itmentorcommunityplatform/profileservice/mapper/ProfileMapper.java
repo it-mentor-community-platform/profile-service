@@ -4,7 +4,7 @@ import com.itmentorcommunityplatform.profileservice.domain.Achievement;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileAchievementsResponse;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponse;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithAchievementsResponseDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithTelegramIdResponseDto;
 import org.mapstruct.Mapper;
@@ -27,12 +27,12 @@ public interface ProfileMapper {
 
     List<ProfileAchievementsResponse> mapToProfileAchievementsDtoList(List<Achievement> achievements);
 
-    default ProfileDetailsResponseDto mapToProfileDetailsDto(Set<ProfileDetail> details) {
+    default ProfileDetailsResponse mapToProfileDetailsDto(Set<ProfileDetail> details) {
 
         HashMap<String, Object> map = new HashMap<>();
 
         details.forEach(detail -> map.put(detail.getDetailName(), detail.getDetailValue()));
 
-        return new ProfileDetailsResponseDto(map);
+        return new ProfileDetailsResponse(map);
     }
 }

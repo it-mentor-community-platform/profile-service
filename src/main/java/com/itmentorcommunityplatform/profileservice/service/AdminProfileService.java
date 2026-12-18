@@ -6,7 +6,7 @@ import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.Role;
 import com.itmentorcommunityplatform.profileservice.dto.external.UserWithRolesResponse;
 import com.itmentorcommunityplatform.profileservice.dto.response.AllProfilesPaginatedResponse;
-import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponse;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithRolesResponseDto;
 import com.itmentorcommunityplatform.profileservice.exception.InvalidPaginationException;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileRepository;
@@ -99,7 +99,7 @@ public class AdminProfileService {
         return profiles.stream()
                 .map(profile -> new ProfileWithRolesResponseDto(
                         profile.getId(),
-                        new ProfileDetailsResponseDto(profile.getDetails().stream()
+                        new ProfileDetailsResponse(profile.getDetails().stream()
                                 .collect(Collectors.toMap(
                                         ProfileDetail::getDetailName,
                                         ProfileDetail::getDetailValue

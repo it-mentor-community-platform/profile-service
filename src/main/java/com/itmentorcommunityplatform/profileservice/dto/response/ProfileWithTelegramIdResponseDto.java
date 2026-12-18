@@ -13,6 +13,6 @@ public class ProfileWithTelegramIdResponseDto {
     @JsonProperty("telegram_user_id")
     private final Long telegramUserId;
 
-    private final ProfileDetailsResponseDto details;
+    private final ProfileDetailsResponse details;
 
 }

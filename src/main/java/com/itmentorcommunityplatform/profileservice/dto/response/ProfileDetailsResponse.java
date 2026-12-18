@@ -17,11 +17,11 @@ import java.util.Map;
                 }
                 """
 )
-public class ProfileDetailsResponseDto {
+public class ProfileDetailsResponse {
 
     private final Map<String, Object> details;
 
-    public ProfileDetailsResponseDto(Map<String, Object> details) {
+    public ProfileDetailsResponse(Map<String, Object> details) {
         this.details = details;
     }
 

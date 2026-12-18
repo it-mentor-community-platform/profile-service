@@ -10,6 +10,6 @@ public record ProfileInsertInternalResponseDto(
         Long telegramId,
 
         @JsonProperty("details")
-        ProfileDetailsResponseDto details
+        ProfileDetailsResponse details
 ) {
 }
