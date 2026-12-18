@@ -36,12 +36,6 @@ public class ProfileService {
 
         Map<String, String> details = new HashMap<>();
 
-        if (event.getFirstName() != null && !event.getFirstName().isBlank()) {
-            details.put(ProfileDetailType.FIRST_NAME.getDetailName(), event.getFirstName());
-        }
-        if (event.getLastName() != null && !event.getLastName().isBlank()) {
-            details.put(ProfileDetailType.LAST_NAME.getDetailName(), event.getLastName());
-        }
         if (event.getTelegramUsername() != null && !event.getTelegramUsername().isBlank()) {
             details.put(ProfileDetailType.TELEGRAM_URL.getDetailName(), event.getTelegramUsername());
         }
@@ -54,6 +48,13 @@ public class ProfileService {
             profilePersistenceService.updateProfile(maybeProfile.get(), details);
         } else {
             log.info("Creating new profile for telegramUserId: {}", telegramUserId);
+
+            if (event.getFirstName() != null && !event.getFirstName().isBlank()) {
+                details.put(ProfileDetailType.FIRST_NAME.getDetailName(), event.getFirstName());
+            }
+            if (event.getLastName() != null && !event.getLastName().isBlank()) {
+                details.put(ProfileDetailType.LAST_NAME.getDetailName(), event.getLastName());
+            }
 
             Profile profile = profilePersistenceService.createProfile(telegramUserId, details);
 
