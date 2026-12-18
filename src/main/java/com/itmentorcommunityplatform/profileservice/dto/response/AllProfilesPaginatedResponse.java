@@ -8,7 +8,7 @@ import java.util.List;
 
 @Getter
 @RequiredArgsConstructor
-public class AllProfilesPaginatedResponseDto {
+public class AllProfilesPaginatedResponse {
 
     @JsonProperty("total_item_count")
     private final Long totalItemCount;
