@@ -1,7 +1,7 @@
 package com.itmentorcommunityplatform.profileservice.dto.event;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.itmentorcommunityplatform.profileservice.dto.ProjectDto;
+import com.itmentorcommunityplatform.profileservice.dto.ProjectData;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -42,5 +42,5 @@ public class ReviewCreatedEvent {
     @NotNull
     @Valid
     @JsonProperty("project")
-    ProjectDto project;
+    ProjectData project;
 }

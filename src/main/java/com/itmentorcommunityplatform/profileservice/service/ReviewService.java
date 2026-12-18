@@ -2,7 +2,7 @@ package com.itmentorcommunityplatform.profileservice.service;
 
 import com.itmentorcommunityplatform.profileservice.domain.Project;
 import com.itmentorcommunityplatform.profileservice.domain.Review;
-import com.itmentorcommunityplatform.profileservice.dto.ProjectDto;
+import com.itmentorcommunityplatform.profileservice.dto.ProjectData;
 import com.itmentorcommunityplatform.profileservice.dto.event.ReviewCreatedEvent;
 import com.itmentorcommunityplatform.profileservice.exception.ResourceAlreadyExistException;
 import com.itmentorcommunityplatform.profileservice.mapper.ProjectMapper;
@@ -34,13 +34,13 @@ public class ReviewService {
             throw new ResourceAlreadyExistException("This review already exist!");
         }
 
-        ProjectDto eventProject = event.getProject();
+        ProjectData eventProject = event.getProject();
 
         Optional<Project> optionalProject = projectRepository.findByGithubRepositoryUrl(eventProject.githubRepositoryUrl());
         Project project = optionalProject.orElseGet(
                 () ->
                 {
-                    Project savedProject = projectRepository.save(projectMapper.projectDto(eventProject));
+                    Project savedProject = projectRepository.save(projectMapper.projectData(eventProject));
                     log.info("Project with url {} was save to db", eventProject.githubRepositoryUrl());
                     return savedProject;
                 }
