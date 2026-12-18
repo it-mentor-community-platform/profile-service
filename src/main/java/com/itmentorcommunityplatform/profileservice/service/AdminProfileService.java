@@ -4,7 +4,7 @@ import com.itmentorcommunityplatform.profileservice.client.AuthServiceClient;
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
 import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.Role;
-import com.itmentorcommunityplatform.profileservice.dto.external.UserWithRolesResponseDto;
+import com.itmentorcommunityplatform.profileservice.dto.external.UserWithRolesResponse;
 import com.itmentorcommunityplatform.profileservice.dto.response.AllProfilesPaginatedResponseDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileDetailsResponseDto;
 import com.itmentorcommunityplatform.profileservice.dto.response.ProfileWithRolesResponseDto;
@@ -86,11 +86,11 @@ public class AdminProfileService {
                 .map(Profile::getTelegramUserId)
                 .toList();
 
-        List<UserWithRolesResponseDto> userRoles = authServiceClient.getAllUsers(telegramIds);
+        List<UserWithRolesResponse> userRoles = authServiceClient.getAllUsers(telegramIds);
 
         Map<Long, List<Role>> rolesById = userRoles.stream()
                 .collect(Collectors.toMap(
-                        UserWithRolesResponseDto::telegramUserId,
+                        UserWithRolesResponse::telegramUserId,
                         user -> user.roles().stream()
                                 .map(role -> Role.valueOf(role.toUpperCase()))
                                 .toList()
