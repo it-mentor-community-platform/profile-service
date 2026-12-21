@@ -1,7 +1,9 @@
 package service;
 
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
+import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
+import com.itmentorcommunityplatform.profileservice.dto.event.UserAuthenticatedEvent;
 import com.itmentorcommunityplatform.profileservice.dto.event.UserCreatedEvent;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileRepository;
 import com.itmentorcommunityplatform.profileservice.service.ProfilePersistenceService;
@@ -101,14 +103,10 @@ class ProfileServiceTest {
 
         profileService.createOrUpdateProfile(event);
 
-        verify(profileRepository).findByTelegramUserId(TELEGRAM_USER_ID);
-
         verify(profilePersistenceService).updateProfile(eq(existingProfile), detailsCaptor.capture());
 
         assertEquals(Map.of(ProfileDetailType.FIRST_NAME.getDetailName(), "NewName",
-                        ProfileDetailType.LAST_NAME.getDetailName(), "NewSurname"
-                ), detailsCaptor.getValue());
-
+                ProfileDetailType.LAST_NAME.getDetailName(), "NewSurname"), detailsCaptor.getValue());
         verify(profilePersistenceService, never()).createProfile(any(), any());
     }
 

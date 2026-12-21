@@ -1,6 +1,7 @@
 package com.itmentorcommunityplatform.profileservice.service;
 
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
+import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
 import com.itmentorcommunityplatform.profileservice.dto.AchievementDto;
 import com.itmentorcommunityplatform.profileservice.dto.event.UserAuthenticatedEvent;
@@ -15,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 @Slf4j
 @Service
@@ -44,7 +46,30 @@ public class ProfileService {
 
         if (maybeProfile.isPresent()) {
             log.info("Profile for telegramUserId: {} exists. Updating details.", telegramUserId);
+            Set<ProfileDetail> profileDetails = maybeProfile.get().getDetails();
 
+            if (profileDetails.isEmpty()) {
+                if (event.getFirstName() != null && !event.getFirstName().isBlank()) {
+                    details.put(ProfileDetailType.FIRST_NAME.getDetailName(), event.getFirstName());
+                }
+                if (event.getLastName() != null && !event.getLastName().isBlank()) {
+                    details.put(ProfileDetailType.LAST_NAME.getDetailName(), event.getLastName());
+                }
+
+            } else {
+                for (ProfileDetail detail : profileDetails) {
+                    if (detail.getDetailName().equals(ProfileDetailType.FIRST_NAME.getDetailName()) && detail.getDetailValue() == null) {
+                        if (event.getFirstName() != null && !event.getFirstName().isBlank()) {
+                            details.put(ProfileDetailType.FIRST_NAME.getDetailName(), event.getFirstName());
+                        }
+                    }
+                    if (detail.getDetailName().equals(ProfileDetailType.LAST_NAME.getDetailName()) && detail.getDetailValue() == null) {
+                        if (event.getLastName() != null && !event.getLastName().isBlank()) {
+                            details.put(ProfileDetailType.LAST_NAME.getDetailName(), event.getLastName());
+                        }
+                    }
+                }
+            }
             profilePersistenceService.updateProfile(maybeProfile.get(), details);
         } else {
             log.info("Creating new profile for telegramUserId: {}", telegramUserId);
