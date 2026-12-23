@@ -33,6 +33,10 @@ public class ProfileService {
             return;
         }
 
+        String firstNameKey = ProfileDetailType.FIRST_NAME.getDetailName();
+        String lastNameKey = ProfileDetailType.LAST_NAME.getDetailName();
+        String firstNameFromEvent = event.getFirstName();
+        String lastNameFromEvent = event.getLastName();
         Long telegramUserId = event.getTelegramUserId();
         log.info("Attempting to create or update profile for telegramUserId {}", telegramUserId);
 
@@ -49,36 +53,37 @@ public class ProfileService {
             Set<ProfileDetail> profileDetails = maybeProfile.get().getDetails();
 
             if (profileDetails.isEmpty()) {
-                if (event.getFirstName() != null && !event.getFirstName().isBlank()) {
-                    details.put(ProfileDetailType.FIRST_NAME.getDetailName(), event.getFirstName());
+
+                if (firstNameFromEvent != null && !firstNameFromEvent.isBlank()) {
+                    details.put(firstNameKey, firstNameFromEvent);
                 }
-                if (event.getLastName() != null && !event.getLastName().isBlank()) {
-                    details.put(ProfileDetailType.LAST_NAME.getDetailName(), event.getLastName());
+                if (lastNameFromEvent != null && !lastNameFromEvent.isBlank()) {
+                    details.put(lastNameKey, lastNameFromEvent);
+                }
+            } else {
+                Map<String, String> nameValue = new HashMap<>();
+
+                for (ProfileDetail detail : profileDetails) {
+                    nameValue.put(detail.getDetailName(), detail.getDetailValue());
                 }
 
-            } else {
-                for (ProfileDetail detail : profileDetails) {
-                    if (detail.getDetailName().equals(ProfileDetailType.FIRST_NAME.getDetailName()) && detail.getDetailValue() == null) {
-                        if (event.getFirstName() != null && !event.getFirstName().isBlank()) {
-                            details.put(ProfileDetailType.FIRST_NAME.getDetailName(), event.getFirstName());
-                        }
-                    }
-                    if (detail.getDetailName().equals(ProfileDetailType.LAST_NAME.getDetailName()) && detail.getDetailValue() == null) {
-                        if (event.getLastName() != null && !event.getLastName().isBlank()) {
-                            details.put(ProfileDetailType.LAST_NAME.getDetailName(), event.getLastName());
-                        }
-                    }
+                if (nameValue.get(firstNameKey) == null || nameValue.get(firstNameKey).isBlank()) {
+                    details.put(firstNameKey, firstNameFromEvent);
+                }
+
+                if (nameValue.get(lastNameKey) == null || nameValue.get(lastNameKey).isBlank()) {
+                    details.put(lastNameKey, lastNameFromEvent);
                 }
             }
             profilePersistenceService.updateProfile(maybeProfile.get(), details);
         } else {
             log.info("Creating new profile for telegramUserId: {}", telegramUserId);
 
-            if (event.getFirstName() != null && !event.getFirstName().isBlank()) {
-                details.put(ProfileDetailType.FIRST_NAME.getDetailName(), event.getFirstName());
+            if (firstNameFromEvent != null && !firstNameFromEvent.isBlank()) {
+                details.put(firstNameKey, firstNameFromEvent);
             }
-            if (event.getLastName() != null && !event.getLastName().isBlank()) {
-                details.put(ProfileDetailType.LAST_NAME.getDetailName(), event.getLastName());
+            if (lastNameFromEvent != null && !lastNameFromEvent.isBlank()) {
+                details.put(lastNameKey, lastNameFromEvent);
             }
 
             Profile profile = profilePersistenceService.createProfile(telegramUserId, details);
