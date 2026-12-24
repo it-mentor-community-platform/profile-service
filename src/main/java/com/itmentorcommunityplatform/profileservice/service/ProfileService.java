@@ -1,6 +1,7 @@
 package com.itmentorcommunityplatform.profileservice.service;
 
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
+import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
 import com.itmentorcommunityplatform.profileservice.dto.AchievementData;
 import com.itmentorcommunityplatform.profileservice.dto.event.UserAuthenticatedEvent;
@@ -15,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 @Slf4j
 @Service
@@ -31,17 +33,15 @@ public class ProfileService {
             return;
         }
 
+        String firstNameKey = ProfileDetailType.FIRST_NAME.getDetailName();
+        String lastNameKey = ProfileDetailType.LAST_NAME.getDetailName();
+        String firstNameFromEvent = event.getFirstName();
+        String lastNameFromEvent = event.getLastName();
         Long telegramUserId = event.getTelegramUserId();
         log.info("Attempting to create or update profile for telegramUserId {}", telegramUserId);
 
         Map<String, String> details = new HashMap<>();
 
-        if (event.getFirstName() != null && !event.getFirstName().isBlank()) {
-            details.put(ProfileDetailType.FIRST_NAME.getDetailName(), event.getFirstName());
-        }
-        if (event.getLastName() != null && !event.getLastName().isBlank()) {
-            details.put(ProfileDetailType.LAST_NAME.getDetailName(), event.getLastName());
-        }
         if (event.getTelegramUsername() != null && !event.getTelegramUsername().isBlank()) {
             details.put(ProfileDetailType.TELEGRAM_URL.getDetailName(), event.getTelegramUsername());
         }
@@ -50,10 +50,41 @@ public class ProfileService {
 
         if (maybeProfile.isPresent()) {
             log.info("Profile for telegramUserId: {} exists. Updating details.", telegramUserId);
+            Set<ProfileDetail> profileDetails = maybeProfile.get().getDetails();
 
+            if (profileDetails.isEmpty()) {
+
+                if (firstNameFromEvent != null && !firstNameFromEvent.isBlank()) {
+                    details.put(firstNameKey, firstNameFromEvent);
+                }
+                if (lastNameFromEvent != null && !lastNameFromEvent.isBlank()) {
+                    details.put(lastNameKey, lastNameFromEvent);
+                }
+            } else {
+                Map<String, String> nameValue = new HashMap<>();
+
+                for (ProfileDetail detail : profileDetails) {
+                    nameValue.put(detail.getDetailName(), detail.getDetailValue());
+                }
+
+                if (nameValue.get(firstNameKey) == null || nameValue.get(firstNameKey).isBlank()) {
+                    details.put(firstNameKey, firstNameFromEvent);
+                }
+
+                if (nameValue.get(lastNameKey) == null || nameValue.get(lastNameKey).isBlank()) {
+                    details.put(lastNameKey, lastNameFromEvent);
+                }
+            }
             profilePersistenceService.updateProfile(maybeProfile.get(), details);
         } else {
             log.info("Creating new profile for telegramUserId: {}", telegramUserId);
+
+            if (firstNameFromEvent != null && !firstNameFromEvent.isBlank()) {
+                details.put(firstNameKey, firstNameFromEvent);
+            }
+            if (lastNameFromEvent != null && !lastNameFromEvent.isBlank()) {
+                details.put(lastNameKey, lastNameFromEvent);
+            }
 
             Profile profile = profilePersistenceService.createProfile(telegramUserId, details);
 
@@ -82,13 +113,6 @@ public class ProfileService {
         if (event.getTelegramUsername() != null && !event.getTelegramUsername().isBlank()) {
             newDetails.put(ProfileDetailType.TELEGRAM_URL.getDetailName(), "https://t.me/" + event.getTelegramUsername());
         }
-        if (event.getFirstName() != null && !event.getFirstName().isBlank()) {
-            newDetails.put(ProfileDetailType.FIRST_NAME.getDetailName(), event.getFirstName());
-        }
-        if (event.getLastName() != null && !event.getLastName().isBlank()) {
-            newDetails.put(ProfileDetailType.LAST_NAME.getDetailName(), event.getLastName());
-        }
-
         if (newDetails.isEmpty()) {
             log.info("No details provided. Nothing to update for telegramUserId: {}", telegramUserId);
             return;

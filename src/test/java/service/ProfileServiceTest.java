@@ -1,7 +1,9 @@
 package service;
 
 import com.itmentorcommunityplatform.profileservice.domain.Profile;
+import com.itmentorcommunityplatform.profileservice.domain.ProfileDetail;
 import com.itmentorcommunityplatform.profileservice.domain.type.ProfileDetailType;
+import com.itmentorcommunityplatform.profileservice.dto.event.UserAuthenticatedEvent;
 import com.itmentorcommunityplatform.profileservice.dto.event.UserCreatedEvent;
 import com.itmentorcommunityplatform.profileservice.repository.ProfileRepository;
 import com.itmentorcommunityplatform.profileservice.service.ProfilePersistenceService;
@@ -101,14 +103,61 @@ class ProfileServiceTest {
 
         profileService.createOrUpdateProfile(event);
 
-        verify(profileRepository).findByTelegramUserId(TELEGRAM_USER_ID);
+        verify(profilePersistenceService).updateProfile(eq(existingProfile), detailsCaptor.capture());
+
+        assertEquals(Map.of(ProfileDetailType.FIRST_NAME.getDetailName(), "NewName",
+                ProfileDetailType.LAST_NAME.getDetailName(), "NewSurname"), detailsCaptor.getValue());
+        verify(profilePersistenceService, never()).createProfile(any(), any());
+    }
+
+    @Test
+    @DisplayName("Обновление профиля: актуализация данных - должны измениться имя и фамилия")
+    void shouldUpdateProfile_WithNullOrEmptyFirstNameAndLastName() {
+        ProfileDetail lastName = new ProfileDetail(1L, ProfileDetailType.LAST_NAME.getDetailName(), "");
+        ProfileDetail telegramUrl = new ProfileDetail(1L, ProfileDetailType.TELEGRAM_URL.getDetailName(), "");
+        ProfileDetail gitHubUrl = new ProfileDetail(1L, ProfileDetailType.GITHUB_PROFILE_URL.getDetailName(), "");
+        Profile existingProfile = new Profile(1L, TELEGRAM_USER_ID, new HashSet<>(Set.of(lastName, telegramUrl,
+                gitHubUrl)));
+
+        UserCreatedEvent event = UserCreatedEvent.builder()
+                .telegramUserId(TELEGRAM_USER_ID)
+                .firstName("NewName")
+                .lastName("NewSurname")
+                .build();
+
+        when(profileRepository.findByTelegramUserId(TELEGRAM_USER_ID)).thenReturn(Optional.of(existingProfile));
+
+        profileService.createOrUpdateProfile(event);
 
         verify(profilePersistenceService).updateProfile(eq(existingProfile), detailsCaptor.capture());
 
         assertEquals(Map.of(ProfileDetailType.FIRST_NAME.getDetailName(), "NewName",
-                        ProfileDetailType.LAST_NAME.getDetailName(), "NewSurname"
-                ), detailsCaptor.getValue());
+                ProfileDetailType.LAST_NAME.getDetailName(), "NewSurname"), detailsCaptor.getValue());
+        verify(profilePersistenceService, never()).createProfile(any(), any());
+    }
 
+    @Test
+    @DisplayName("Обновление профиля: актуализация данных - фамилия указана, должно измениться имя")
+    void shouldUpdateProfile_WithEmptyFirstName() {
+        ProfileDetail lastName = new ProfileDetail(1L, ProfileDetailType.LAST_NAME.getDetailName(), "Ivanov");
+        ProfileDetail telegramUrl = new ProfileDetail(1L, ProfileDetailType.TELEGRAM_URL.getDetailName(), "");
+        ProfileDetail gitHubUrl = new ProfileDetail(1L, ProfileDetailType.GITHUB_PROFILE_URL.getDetailName(), "");
+        Profile existingProfile = new Profile(1L, TELEGRAM_USER_ID, new HashSet<>(Set.of(lastName, telegramUrl,
+                gitHubUrl)));
+
+        UserCreatedEvent event = UserCreatedEvent.builder()
+                .telegramUserId(TELEGRAM_USER_ID)
+                .firstName("NewName")
+                .lastName("NewSurname")
+                .build();
+
+        when(profileRepository.findByTelegramUserId(TELEGRAM_USER_ID)).thenReturn(Optional.of(existingProfile));
+
+        profileService.createOrUpdateProfile(event);
+
+        verify(profilePersistenceService).updateProfile(eq(existingProfile), detailsCaptor.capture());
+
+        assertEquals(Map.of(ProfileDetailType.FIRST_NAME.getDetailName(), "NewName"), detailsCaptor.getValue());
         verify(profilePersistenceService, never()).createProfile(any(), any());
     }
 
